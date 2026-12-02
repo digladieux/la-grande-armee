@@ -5,6 +5,9 @@
  * Calcul : chaque réponse choisie donne 1 point aux copains cités ; le copain qui a le plus
  * de points gagne (en cas d'égalité : celui qui a collé aux dernières questions, les plus précises).
  *
+ * Réponse « signature » (forcement) : un seul copain peut répondre ça, le quiz s'arrête net
+ * (« Je t'arrête tout de suite là : tu es forcément … »).
+ *
  * Pour un résultat juste, chaque copain devrait être cité dans chaque question.
  * Copains : dim, guigui, dauby, donne, lenoir, aubin, coco, laurent, merlot, nael, petit,
  * szabo, turquet, fred, hugo, saby, theo, rene, momo.
@@ -12,6 +15,8 @@
 export interface QuizAnswer {
   text: string;
   who: string[];
+  /** Réponse qui ne peut être que celle de ce copain : le quiz s'arrête et le désigne directement. */
+  forcement?: string;
 }
 
 export interface QuizQuestion {
@@ -88,7 +93,7 @@ export const quiz: QuizQuestion[] = [
       { text: 'J’ai une gueule de bois monumentale mais aucun regret', who: ['dauby', 'coco', 'petit', 'lenoir', 'laurent', 'momo', 'rene'] },
       { text: 'Je dois demander aux autres comment ma soirée s’est terminée, je suis à l’hôpital', who: ['fred', 'theo', 'hugo'] },
       { text: 'Tu proposes déjà l’apéro', who: ['donne', 'turquet', 'nael'] },
-      { text: 'J’ai fait pipi au lit', who: ['theo', 'szabo'] },
+      { text: 'J’ai fait pipi au lit', who: ['theo', 'szabo'], forcement: 'theo' },
     ],
   },
   {

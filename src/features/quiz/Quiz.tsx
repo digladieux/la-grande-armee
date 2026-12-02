@@ -40,15 +40,24 @@ function rank(questions: QuizQuestion[], picks: number[], slugs: string[]) {
 export default function Quiz({ questions, characters }: Props) {
   const [step, setStep] = useState(-1); // -1 : accueil ; questions.length : résultat
   const [picks, setPicks] = useState<number[]>([]);
+  // Réponse « signature » : le quiz s'arrête net sur ce copain
+  const [forcement, setForcement] = useState<string | null>(null);
   const bySlug = useMemo(() => new Map(characters.map((c) => [c.slug, c])), [characters]);
 
   const choose = (a: number) => {
     const next = [...picks.slice(0, step), a];
     setPicks(next);
+    const seul = questions[step].answers[a]?.forcement;
+    if (seul && bySlug.has(seul)) {
+      setForcement(seul);
+      setStep(questions.length);
+      return;
+    }
     setStep(step + 1);
   };
   const restart = () => {
     setPicks([]);
+    setForcement(null);
     setStep(0);
   };
 
@@ -65,6 +74,32 @@ export default function Quiz({ questions, characters }: Props) {
         </ul>
         <button type="button" class="qz__btn" onClick={() => setStep(0)}>
           Commencer le quiz
+        </button>
+      </div>
+    );
+  }
+
+  if (step >= questions.length && forcement) {
+    const winner = bySlug.get(forcement)!;
+    return (
+      <div class="qz qz--result">
+        <p class="qz__kicker hand">Je t'arrête tout de suite là…</p>
+        <div class="qz__winner" style={`--c: ${winner.bg}`}>
+          <div class="qz__winner-art">
+            <img src={winner.portrait} alt="" style={`transform: ${winner.portraitTransform}`} />
+          </div>
+          <div class="qz__winner-body">
+            <h2 class="qz__winner-name">{winner.name}</h2>
+            <p class="qz__match">
+              Tu es <strong>forcément {winner.name}</strong>.
+            </p>
+            <a class="qz__btn" href={winner.href}>
+              Voir sa fiche
+            </a>
+          </div>
+        </div>
+        <button type="button" class="qz__btn qz__btn--ghost" onClick={restart}>
+          Refaire le quiz
         </button>
       </div>
     );

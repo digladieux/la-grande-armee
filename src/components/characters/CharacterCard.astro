@@ -5,6 +5,9 @@ import CharacterFigure from './CharacterFigure.astro';
 import CharacterPortrait from './CharacterPortrait.astro';
 import AnimatedBadge from './AnimatedBadge.astro';
 import { url } from '@/lib/url';
+import { cropTransform } from '@/lib/crop';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 interface Props {
   character: Character;
@@ -18,6 +21,13 @@ const { character, showTagline = false, lookIndex = 0 } = Astro.props;
 const looks = character.looks ?? [];
 const cover = looks[lookIndex] ?? looks[0];
 const familyNames = looks.map((l) => families[l.family].name);
+// Toutes les tenues, pour que le navigateur tire une couverture au hasard à chaque visite (lib/couvertures.ts)
+const choix = looks.map((l) => {
+  const plein = l.cutout?.replace('-cutout.png', '-plein.png');
+  const tinted = !!plein && existsSync(join(process.cwd(), 'public', plein));
+  return { f: l.family, c: families[l.family].color, bg: families[l.family].bg, src: url(`/${tinted ? plein : l.image}`), tf: cropTransform(l.bust), v: !!l.video };
+});
+const anime = looks.some((l) => l.video);
 ---
 
 <a
@@ -26,6 +36,7 @@ const familyNames = looks.map((l) => families[l.family].name);
   style={`--card-bg: var(--${character.color})`}
   data-character-open={looks.length ? character.slug : undefined}
   data-character-look={looks.length ? looks.indexOf(cover) : undefined}
+  data-couvertures={looks.length > 1 ? JSON.stringify(choix) : undefined}
   aria-haspopup={looks.length ? 'dialog' : undefined}
 >
   <div class="card__art">
@@ -34,7 +45,7 @@ const familyNames = looks.map((l) => families[l.family].name);
     ) : (
       <CharacterFigure character={character} />
     )}
-    {cover?.video && <AnimatedBadge corner="tl" inset={10} />}
+    {anime && <AnimatedBadge corner="tl" inset={10} class={cover?.video ? undefined : 'is-off'} />}
     {looks.length > 1 && (
       <span class="card__count" aria-label={`${looks.length} personnages`}>
         ×{looks.length}
@@ -95,6 +106,9 @@ const familyNames = looks.map((l) => families[l.family].name);
   .card:hover .card__art :global(.figure),
   .card:hover .card__art :global(.portrait) {
     scale: 1.04;
+  }
+  .card__art :global(.anim-badge.is-off) {
+    display: none;
   }
   .card__count {
     position: absolute;

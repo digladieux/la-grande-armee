@@ -6,17 +6,14 @@
 import type { Character } from '@/data/characters';
 import CharacterCard from './CharacterCard.astro';
 import { pickCovers } from '@/lib/covers';
-import type { FamilyId } from '@/data/families';
 
 interface Props {
   characters: Character[];
   label?: string;
-  /** Familles à mettre en avant sur les cartes (voir pickCovers). */
-  prefer?: FamilyId[];
 }
 
-const { characters, label = 'Personnages', prefer = [] } = Astro.props;
-const covers = pickCovers(characters, prefer);
+const { characters, label = 'Personnages' } = Astro.props;
+const covers = pickCovers(characters);
 ---
 
 <div class="carousel" data-carousel>
@@ -24,7 +21,7 @@ const covers = pickCovers(characters, prefer);
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
   </button>
 
-  <ul class="carousel__track" data-track aria-label={label}>
+  <ul class="carousel__track" data-track data-tirage aria-label={label}>
     {characters.map((character, i) => (
       <li class="carousel__item" style={`--tilt:${i % 2 ? 1 : -1}deg`}>
         <CharacterCard character={character} lookIndex={covers.get(character.slug)} />
@@ -39,6 +36,7 @@ const covers = pickCovers(characters, prefer);
 
 <script>
   import { melangerEnfants } from '@/lib/melanger';
+  import { reveler, tirerCouvertures } from '@/lib/couvertures';
 
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]');
@@ -48,6 +46,8 @@ const covers = pickCovers(characters, prefer);
 
     // Nouvel ordre à chaque visite : pas toujours les mêmes copains en premier
     melangerEnfants(track);
+    tirerCouvertures(track);
+    reveler(track, 5);
     [...track.children].forEach((li, i) => (li as HTMLElement).style.setProperty('--tilt', `${i % 2 ? 1 : -1}deg`));
 
     const step = () => (track.querySelector('li')?.getBoundingClientRect().width ?? 240) + 20;

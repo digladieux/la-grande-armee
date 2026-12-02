@@ -223,3 +223,19 @@ button,
 a {
   touch-action: manipulation;
 }
+
+/* Listes de personnages mélangées au chargement (lib/couvertures.ts) : invisibles le temps du tirage,
+   puis fondu. Filet de sécurité : elles apparaissent quand même au bout de 2 s si le script ne tourne pas. */
+[data-tirage]:not(.is-pret) {
+  opacity: 0;
+  animation: tirage-secours 0.3s 2s forwards;
+}
+[data-tirage].is-pret {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+@keyframes tirage-secours {
+  to {
+    opacity: 1;
+  }
+}
