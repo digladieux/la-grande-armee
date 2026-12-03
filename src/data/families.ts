@@ -25,6 +25,7 @@ export const families = {
   beauf: { name: 'Beauf', color: 'pink', bg: '#EDB6CF' },
   capdag: { name: 'Capdag', color: 'teal', bg: '#96D5D3' },
   troubadour: { name: 'Troubadour', color: 'purple', bg: '#5B66AB' },
+  gloriole: { name: 'Gloriole', color: 'pink', bg: '#C6A2AE' },
 } satisfies Record<string, Family>;
 
 export type FamilyId = keyof typeof families;

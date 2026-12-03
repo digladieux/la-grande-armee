@@ -83,7 +83,7 @@ export default function Quiz({ questions, characters }: Props) {
     const winner = bySlug.get(forcement)!;
     return (
       <div class="qz qz--result">
-        <p class="qz__kicker hand">Je t'arrête tout de suite là…</p>
+        <p class="qz__kicker hand">Stop ! Je t'arrête tout de suite, pas la peine de continuer…</p>
         <div class="qz__winner" style={`--c: ${winner.bg}`}>
           <div class="qz__winner-art">
             <img src={winner.portrait} alt="" style={`transform: ${winner.portraitTransform}`} />

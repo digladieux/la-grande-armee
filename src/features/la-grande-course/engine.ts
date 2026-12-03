@@ -15,6 +15,8 @@ export interface Sprite {
   mh: number;
   /** Dessin retourné (personnage tourné vers la gauche sur sa carte) : le masque l'est déjà. */
   flip?: boolean;
+  /** Centre horizontal de la silhouette (fraction de la largeur), pour la zone de collision du joueur. */
+  cx: number;
 }
 
 /**
@@ -26,7 +28,7 @@ export interface Sprite {
 export type ActionMode = 'hop' | 'fly' | 'hang';
 
 /** Accessoires : dessin définitif s'il est chargé (setPropSprite), sinon provisoire en vectoriel. */
-export type PropName = 'biere' | 'panneau' | 'tracteur' | 'r5' | 'ceinture';
+export type PropName = 'biere' | 'panneau' | 'tracteur' | 'r5' | 'ceinture' | 'gloryowl';
 
 type Pool = { look: CourseLook; sprite: Sprite }[];
 export type ActionPool = { look: CourseLook; sprite: Sprite; mode: ActionMode }[];
@@ -57,8 +59,11 @@ const PROP_BOXES: Record<PropName, [number, number, number, number][]> = {
 };
 const PROP_LABEL: Record<PropName, string> = {
   biere: 'une bière',
-  panneau: 'un panneau',
+  panneau: 'une pancarte',
   tracteur: 'un tracteur',
+  r5: 'une Renault 5',
+  ceinture: 'une ceinture de judo',
+  gloryowl: 'le hibou Gloryowl',
 };
 
 export interface EngineEvents {
@@ -83,6 +88,12 @@ const MAX_SPEED = 13;
 const ACCEL_TIME = 110;
 const DUCK_SY = 0.6;
 const DUCK_SX = 1.12;
+// Joueur à la même difficulté pour tous : un copain très large (bureau, chaise, voiture…) est un peu réduit
+// (jamais sous PLAYER_MIN de haut), et seule une bande de PLAYER_BAND de large autour de sa silhouette compte
+// pour les collisions (sinon impossible de franchir les obstacles avec un dessin large comme un bureau)
+const PLAYER_W = 0.62;
+const PLAYER_MIN = 0.72;
+const PLAYER_BAND = 0.6;
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
@@ -105,8 +116,16 @@ export function loadSprite(src: string, flip = false): Promise<Sprite> {
       ctx.drawImage(img, 0, 0, mw, mh);
       const data = ctx.getImageData(0, 0, mw, mh).data;
       const mask = new Uint8Array(mw * mh);
-      for (let i = 0; i < mask.length; i++) mask[i] = data[i * 4 + 3] > 110 ? 1 : 0;
-      resolve({ img, mask, mw, mh, flip });
+      let sx = 0;
+      let n = 0;
+      for (let i = 0; i < mask.length; i++) {
+        mask[i] = data[i * 4 + 3] > 110 ? 1 : 0;
+        if (mask[i]) {
+          sx += i % mw;
+          n++;
+        }
+      }
+      resolve({ img, mask, mw, mh, flip, cx: n ? (sx / n + 0.5) / mw : 0.5 });
     };
     img.onerror = reject;
     img.src = src;
@@ -311,13 +330,13 @@ export class Engine {
         this.obstacles.push({ kind: 'hang', look: a.look, sprite: a.sprite, x, y: G - 0.68 * P - h, w, h, spin: 0 });
       }
     } else if (!perso) {
-      // R5 et ceinture de judo : seulement une fois leur dessin chargé (pas de version vectorielle)
+      // R5, ceinture de judo et hibou Gloryowl : seulement une fois leur dessin chargé (pas de version vectorielle)
       const choices = (
-        this.score > 300 ? ['biere', 'panneau', 'tracteur', 'r5', 'ceinture'] : ['biere', 'biere', 'panneau', 'ceinture']
-      ).filter((p) => (p !== 'r5' && p !== 'ceinture') || this.propSprites[p as PropName]) as PropName[];
+        this.score > 300 ? ['biere', 'panneau', 'tracteur', 'r5', 'ceinture', 'gloryowl'] : ['biere', 'biere', 'panneau', 'ceinture', 'gloryowl']
+      ).filter((p) => !['r5', 'ceinture', 'gloryowl'].includes(p) || this.propSprites[p as PropName]) as PropName[];
       const prop = pick(choices);
       const sprite = prop === 'panneau' && this.panneaux.length ? pick(this.panneaux) : this.propSprites[prop];
-      const h = { biere: 0.3, panneau: 0.66, tracteur: 0.56, r5: 0.42, ceinture: 0.17 }[prop];
+      const h = { biere: 0.3, panneau: 0.66, tracteur: 0.56, r5: 0.42, ceinture: 0.17, gloryowl: 0.4 }[prop];
       const w = sprite ? (h * sprite.img.naturalWidth) / sprite.img.naturalHeight : prop === 'biere' ? 0.22 : prop === 'panneau' ? 0.55 : 1.1;
       this.obstacles.push({ kind: 'prop', prop, sprite, x, y: G - h * P, w: w * P, h: h * P, spin: 0 });
     } else {
@@ -345,8 +364,9 @@ export class Engine {
   private playerRect() {
     const P = this.P;
     const ratio = this.player.img.naturalWidth / this.player.img.naturalHeight;
-    let h = P;
-    let w = P * ratio;
+    const k = Math.min(1, Math.max(PLAYER_MIN, PLAYER_W / ratio));
+    let h = P * k;
+    let w = P * k * ratio;
     if (this.ducking) {
       h *= DUCK_SY;
       w *= DUCK_SX;
@@ -365,8 +385,14 @@ export class Engine {
     if (x0 >= x1 || y0 >= y1) return false;
     const s = Math.max(2, this.P / 45);
     const pm = this.player;
+    // Bande de collision du joueur autour de sa silhouette (voir PLAYER_BAND)
+    const bande = PLAYER_BAND * this.P * (this.ducking ? DUCK_SX : 1);
+    const centre = p.x + pm.cx * p.w;
+    const bx0 = Math.max(x0, centre - bande / 2);
+    const bx1 = Math.min(x1, centre + bande / 2);
+    if (bx0 >= bx1) return false;
     for (let y = y0; y < y1; y += s) {
-      for (let x = x0; x < x1; x += s) {
+      for (let x = bx0; x < bx1; x += s) {
         const pu = Math.floor(((x - p.x) / p.w) * pm.mw);
         const pv = Math.floor(((y - p.y) / p.h) * pm.mh);
         if (!pm.mask[pv * pm.mw + pu]) continue;

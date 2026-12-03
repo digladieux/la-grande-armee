@@ -145,6 +145,12 @@ export const characters: Character[] = [
         bust: { cx: 50, cy: 39, zoom: 2.4 },
         cutout: 'images/personnages/dim/capdag-cutout.png',
       },
+      {
+        family: 'gloriole',
+        image: 'images/personnages/dim/gloriole-blanc.png',
+        bust: { cx: 36, cy: 37, zoom: 2.0 },
+        cutout: 'images/personnages/dim/gloriole-cutout.png',
+      },
     ],
   },
   {
@@ -291,6 +297,12 @@ export const characters: Character[] = [
         bust: { cx: 47, cy: 40, zoom: 2.1 },
         cutout: 'images/personnages/dauby/mignon-cutout.png',
         video: 'images/personnages/dauby/mignon-anim.mp4',
+      },
+      {
+        family: 'gloriole',
+        image: 'images/personnages/dauby/gloriole-blanc.png',
+        bust: { cx: 50, cy: 41, zoom: 2.2 },
+        cutout: 'images/personnages/dauby/gloriole-cutout.png',
       },
     ],
   },
@@ -494,6 +506,12 @@ export const characters: Character[] = [
         cutout: 'images/personnages/coco/beauf-cutout.png',
         video: 'images/personnages/coco/beauf-anim.mp4',
       },
+      {
+        family: 'gloriole',
+        image: 'images/personnages/coco/gloriole-blanc.png',
+        bust: { cx: 53, cy: 39, zoom: 2.3 },
+        cutout: 'images/personnages/coco/gloriole-cutout.png',
+      },
     ],
   },
   {
@@ -654,6 +672,12 @@ export const characters: Character[] = [
         bust: { cx: 53, cy: 60, zoom: 2.4 },
         cutout: 'images/personnages/nael/capdag-cutout.png',
       },
+      {
+        family: 'gloriole',
+        image: 'images/personnages/nael/gloriole-blanc.png',
+        bust: { cx: 47, cy: 53, zoom: 2.5 },
+        cutout: 'images/personnages/nael/gloriole-cutout.png',
+      },
     ],
   },
   {
@@ -693,6 +717,12 @@ export const characters: Character[] = [
         image: 'images/personnages/petit/capdag-blanc.png',
         bust: { cx: 52, cy: 52, zoom: 2.4 },
         cutout: 'images/personnages/petit/capdag-cutout.png',
+      },
+      {
+        family: 'gloriole',
+        image: 'images/personnages/petit/gloriole-blanc.png',
+        bust: { cx: 50, cy: 39, zoom: 2.1 },
+        cutout: 'images/personnages/petit/gloriole-cutout.png',
       },
     ],
   },
@@ -871,6 +901,12 @@ export const characters: Character[] = [
         bust: { cx: 54, cy: 36, zoom: 1.9 },
         cutout: 'images/personnages/fred/beauf-cutout.png',
         video: 'images/personnages/fred/beauf-anim.mp4',
+      },
+      {
+        family: 'gloriole',
+        image: 'images/personnages/fred/gloriole-blanc.png',
+        bust: { cx: 50, cy: 39, zoom: 2.1 },
+        cutout: 'images/personnages/fred/gloriole-cutout.png',
       },
     ],
   },

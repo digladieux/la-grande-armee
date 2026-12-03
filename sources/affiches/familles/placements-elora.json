@@ -1719,6 +1719,62 @@
    }
   }
  ],
+ "gloriole": [
+  {
+   "src": "images/personnages/dim/gloriole-cutout.png",
+   "p": {
+    "x": 72.38,
+    "y": 87.38,
+    "h": 45.57,
+    "z": 8
+   }
+  },
+  {
+   "src": "images/personnages/dauby/gloriole-cutout.png",
+   "p": {
+    "x": 26.26,
+    "y": 87.06,
+    "h": 44.8,
+    "z": 10
+   }
+  },
+  {
+   "src": "images/personnages/petit/gloriole-cutout.png",
+   "p": {
+    "x": 59.69,
+    "y": 86.27,
+    "h": 49.01,
+    "z": 10
+   }
+  },
+  {
+   "src": "images/personnages/fred/gloriole-scene.png",
+   "p": {
+    "x": 44.31,
+    "y": 88.5,
+    "h": 45.24,
+    "z": 8
+   }
+  },
+  {
+   "src": "images/personnages/nael/gloriole-scene.png",
+   "p": {
+    "x": 10.37,
+    "y": 84.55,
+    "h": 39.83,
+    "z": 6
+   }
+  },
+  {
+   "src": "images/personnages/coco/gloriole-cutout.png",
+   "p": {
+    "x": 85.87,
+    "y": 89.15,
+    "h": 45.9,
+    "z": 7
+   }
+  }
+ ],
  "accessoires": {
   "mignon": [
    {
@@ -1739,6 +1795,17 @@
      "y": 85.58,
      "h": 42.65,
      "z": 12
+    }
+   }
+  ],
+  "gloriole": [
+   {
+    "id": "enceinte",
+    "p": {
+     "x": 95.02,
+     "y": 83.51,
+     "h": 42.15,
+     "z": 5
     }
    }
   ]

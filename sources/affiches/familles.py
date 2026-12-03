@@ -25,10 +25,10 @@ R = 400                       # hauteur du raster de contrôle des visages
 GROUPES = {"ludick": ["ludick", "joystick"]}
 NOMS = {"botefragile": "Botéfragile", "branquignol": "Branquignol", "gaulois": "Gaulois", "izi-karate": "Izi Karaté",
         "ludick": "Ludick", "bouffetout": "Bouffetout", "gochofacho": "Gaucho Facho", "mignon": "Minion", "beauf": "Beauf",
-        "capdag": "Capdag", "troubadour": "Troubadour"}
+        "capdag": "Capdag", "troubadour": "Troubadour", "gloriole": "Gloriole"}
 COULEURS = {"botefragile": "#BDDDF2", "branquignol": "#F8A08E", "gaulois": "#8FC178", "izi-karate": "#F6EBA8",
             "ludick": "#C0A1FF", "bouffetout": "#FFBA75", "gochofacho": "#F6E894", "mignon": "#89B9E0",
-            "beauf": "#EDB6CF", "capdag": "#96D5D3", "troubadour": "#5B66AB"}
+            "beauf": "#EDB6CF", "capdag": "#96D5D3", "troubadour": "#5B66AB", "gloriole": "#C6A2AE"}
 # Famille (nom affiché) d'une tenue ; Joystick est rangée dans Ludick
 FAMILLE_DE = {**NOMS, "joystick": "Ludick", "izi-karate": "Izi Karaté"}
 # Tenues dessinées en marche vers la gauche (voir src/features/la-grande-course/sens.ts)

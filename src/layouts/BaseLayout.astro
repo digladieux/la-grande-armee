@@ -11,9 +11,11 @@ interface Props {
 
 const {
   title,
-  description = "La Grande Armée : l'univers illustré et décalé d'une bande de copains qu'on n'a jamais choisie. Personnages, affiches personnalisées, quiz et boutique.",
+  description = "Une bande de copains, beaucoup trop de private jokes et zéro dignité. Fais le quiz, esquive toute la bande et accroche-les au mur 🖼️",
 } = Astro.props;
-const fullTitle = title ? `${title} — La Grande Armée` : 'La Grande Armée — La bande de copains qu’on n’a jamais choisie';
+const fullTitle = title ? `${title} — La Grande Armée` : 'La Grande Armée';
+// Aperçu quand on partage un lien (Messenger, WhatsApp, iMessage…) : image fixe, les aperçus n'animent pas
+const imagePartage = new URL(url('/images/partage.jpg'), Astro.site);
 ---
 
 <!doctype html>
@@ -30,6 +32,14 @@ const fullTitle = title ? `${title} — La Grande Armée` : 'La Grande Armée �
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="La Grande Armée" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={imagePartage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="La Grande Armée : la bande de copains en dessin" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imagePartage} />
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>

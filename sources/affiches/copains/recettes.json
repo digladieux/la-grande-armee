@@ -1007,7 +1007,7 @@
     "family": "Capdag",
     "src": "images/personnages/petit/capdag-cutout.png",
     "p": {
-     "x": 23.2,
+     "x": 13.44,
      "y": 95.5,
      "h": 38.05,
      "z": 8
@@ -1015,10 +1015,21 @@
    },
    {
     "name": "Petit",
+    "family": "Branquignol",
+    "src": "images/personnages/petit/branquignol-cutout.png",
+    "p": {
+     "x": 32.53,
+     "y": 95.5,
+     "h": 47.45,
+     "z": 9
+    }
+   },
+   {
+    "name": "Petit",
     "family": "Gaulois",
     "src": "images/personnages/petit/gaulois-cutout.png",
     "p": {
-     "x": 37.04,
+     "x": 53.53,
      "y": 95.5,
      "h": 50.75,
      "z": 10
@@ -1029,20 +1040,20 @@
     "family": "Gaucho Facho",
     "src": "images/personnages/petit/gochofacho-cutout.png",
     "p": {
-     "x": 54.29,
+     "x": 70.78,
      "y": 95.5,
      "h": 57.53,
-     "z": 10
+     "z": 9
     }
    },
    {
     "name": "Petit",
-    "family": "Branquignol",
-    "src": "images/personnages/petit/branquignol-cutout.png",
+    "family": "Gloriole",
+    "src": "images/personnages/petit/gloriole-cutout.png",
     "p": {
-     "x": 76.8,
+     "x": 86.56,
      "y": 95.5,
-     "h": 47.45,
+     "h": 54.46,
      "z": 8
     }
    }

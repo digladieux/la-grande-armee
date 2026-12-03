@@ -46,7 +46,7 @@ const ACTIONS: Record<string, ActionMode> = {
 /** Tenues trop larges (voitures, lits…) : pas d'obstacle au sol, seulement leur tête. */
 const groundOk = (l: CourseLook) => l.ratio <= 1.3 && !ACTIONS[l.key];
 /** Le joueur : de préférence une tenue « debout ». */
-const runnerOk = (l: CourseLook) => l.ratio <= 0.95;
+const runnerOk = (l: CourseLook) => l.ratio <= 0.75;
 
 export default function LaGrandeCourse({ roster }: Props) {
   const [phase, setPhase] = useState<Phase>('select');
@@ -109,7 +109,7 @@ export default function LaGrandeCourse({ roster }: Props) {
     });
     engine.setPlayer(player as Sprite);
     // Dessins des accessoires (en arrière-plan : bière et tracteur vectoriels servent en attendant)
-    const props: [PropName, string][] = [['biere', 'biere'], ['tracteur', 'tracteur'], ['r5', 'renault-r5'], ['ceinture', 'ceinture-judo']];
+    const props: [PropName, string][] = [['biere', 'biere'], ['tracteur', 'tracteur'], ['r5', 'renault-r5'], ['ceinture', 'ceinture-judo'], ['gloryowl', 'gloryowl']];
     for (const [prop, file] of props) {
       loadSprite(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}images/accessoires/${file}.png`)
         .then((sprite) => engine.setPropSprite(prop, sprite))
@@ -290,7 +290,7 @@ export default function LaGrandeCourse({ roster }: Props) {
         {phase === 'over' && (
           <div class="lgc__overlay lgc__overlay--soft" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}>
             <p class="lgc__title">Aïe !</p>
-            {hitBy && <p class="lgc__hint hand">Tu t'es pris {hitBy} en pleine tête…</p>}
+            {hitBy && <p class="lgc__hint hand">Tu t'es pris {hitBy} dans la tronche !</p>}
             <p class="lgc__final">
               {pad(score)} {newRecord && <span class="lgc__badge" style="--c: var(--yellow)">Nouveau record !</span>}
             </p>

@@ -830,5 +830,53 @@
 "cy": 34.0,
 "zoom": 2.4,
 "cutout": "images/personnages/momo/gochofacho-cutout.png"
+},
+{
+"family": "gloriole",
+"image": "images/personnages/dim/gloriole-blanc.png",
+"cx": 36.0,
+"cy": 37.0,
+"zoom": 2.0,
+"cutout": "images/personnages/dim/gloriole-cutout.png"
+},
+{
+"family": "gloriole",
+"image": "images/personnages/dauby/gloriole-blanc.png",
+"cx": 50.0,
+"cy": 41.0,
+"zoom": 2.2,
+"cutout": "images/personnages/dauby/gloriole-cutout.png"
+},
+{
+"family": "gloriole",
+"image": "images/personnages/coco/gloriole-blanc.png",
+"cx": 53.0,
+"cy": 39.0,
+"zoom": 2.3,
+"cutout": "images/personnages/coco/gloriole-cutout.png"
+},
+{
+"family": "gloriole",
+"image": "images/personnages/nael/gloriole-blanc.png",
+"cx": 47.0,
+"cy": 53.0,
+"zoom": 2.5,
+"cutout": "images/personnages/nael/gloriole-cutout.png"
+},
+{
+"family": "gloriole",
+"image": "images/personnages/petit/gloriole-blanc.png",
+"cx": 50.0,
+"cy": 39.0,
+"zoom": 2.1,
+"cutout": "images/personnages/petit/gloriole-cutout.png"
+},
+{
+"family": "gloriole",
+"image": "images/personnages/fred/gloriole-blanc.png",
+"cx": 50.0,
+"cy": 39.0,
+"zoom": 2.1,
+"cutout": "images/personnages/fred/gloriole-cutout.png"
 }
 ]

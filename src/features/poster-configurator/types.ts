@@ -131,6 +131,8 @@ export const ACCESSORIES: Accessory[] = [
   { id: 'ceinture-judo', label: 'Ceinture de judo', src: 'images/accessoires/ceinture-judo.png', h: 7 },
   { id: 'bouteilles', label: 'Bouteilles', src: 'images/accessoires/bouteilles.png', h: 9 },
   { id: 'francois-damiens', label: 'François Damiens', src: 'images/accessoires/francois-damiens.png', h: 34 },
+  { id: 'enceinte', label: 'Enceinte', src: 'images/accessoires/enceinte.png', h: 30 },
+  { id: 'gloryowl', label: 'Hibou Gloryowl', src: 'images/accessoires/gloryowl.png', h: 18 },
 ];
 
 
