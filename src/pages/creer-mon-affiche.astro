@@ -68,5 +68,5 @@ for (const [slug, r] of Object.entries(recettesCopains as Record<string, any>).s
   accent="yellow"
 >
   <PosterConfigurator client:load roster={roster} />
-  <ModelesAffiches client:visible modeles={modeles} />
+  <ModelesAffiches client:load modeles={modeles} />
 </PageShell>

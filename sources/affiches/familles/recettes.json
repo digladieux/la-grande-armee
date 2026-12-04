@@ -1254,14 +1254,14 @@
   "frame": "sans",
   "background": "creme",
   "couleur": "#C6A2AE",
-  "subtitle": "Famille Gloriole",
+  "subtitle": "Famille GloryOwl",
   "title": "La Grande Armée",
   "showSubtitle": true,
   "showBrand": false,
   "members": [
    {
     "name": "Dim",
-    "family": "Gloriole",
+    "family": "GloryOwl",
     "src": "images/personnages/dim/gloriole-cutout.png",
     "p": {
      "x": 72.38,
@@ -1272,7 +1272,7 @@
    },
    {
     "name": "Dauby",
-    "family": "Gloriole",
+    "family": "GloryOwl",
     "src": "images/personnages/dauby/gloriole-cutout.png",
     "p": {
      "x": 26.26,
@@ -1283,7 +1283,7 @@
    },
    {
     "name": "Petit",
-    "family": "Gloriole",
+    "family": "GloryOwl",
     "src": "images/personnages/petit/gloriole-cutout.png",
     "p": {
      "x": 59.69,
@@ -1294,7 +1294,7 @@
    },
    {
     "name": "Fred",
-    "family": "Gloriole",
+    "family": "GloryOwl",
     "src": "images/personnages/fred/gloriole-scene.png",
     "p": {
      "x": 44.31,
@@ -1305,7 +1305,7 @@
    },
    {
     "name": "Nael",
-    "family": "Gloriole",
+    "family": "GloryOwl",
     "src": "images/personnages/nael/gloriole-scene.png",
     "p": {
      "x": 10.37,
@@ -1316,7 +1316,7 @@
    },
    {
     "name": "Coco",
-    "family": "Gloriole",
+    "family": "GloryOwl",
     "src": "images/personnages/coco/gloriole-cutout.png",
     "p": {
      "x": 85.87,
@@ -1336,6 +1336,107 @@
      "y": 83.51,
      "h": 42.15,
      "z": 5
+    }
+   }
+  ]
+ },
+ "france58": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#D6E764",
+  "subtitle": "Famille France58",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": [
+   {
+    "name": "Turquet",
+    "family": "France58",
+    "src": "images/personnages/turquet/france58-cutout.png",
+    "p": {
+     "x": 18.84,
+     "y": 89.64,
+     "h": 34.15,
+     "z": 8
+    }
+   },
+   {
+    "name": "Dim",
+    "family": "France58",
+    "src": "images/personnages/dim/france58-cutout.png",
+    "p": {
+     "x": 43.38,
+     "y": 92.1,
+     "h": 38.94,
+     "z": 9
+    }
+   },
+   {
+    "name": "Guigui",
+    "family": "France58",
+    "src": "images/personnages/guigui/france58-cutout.png",
+    "p": {
+     "x": 58.86,
+     "y": 84.73,
+     "h": 39.88,
+     "z": 6
+    }
+   },
+   {
+    "name": "Fred",
+    "family": "France58",
+    "src": "images/personnages/fred/france58-cutout.png",
+    "p": {
+     "x": 61.58,
+     "y": 88.52,
+     "h": 28.71,
+     "z": 30
+    }
+   },
+   {
+    "name": "Nael",
+    "family": "France58",
+    "src": "images/personnages/nael/france58-cutout.png",
+    "p": {
+     "x": 29.77,
+     "y": 90.61,
+     "h": 28,
+     "z": 8
+    }
+   },
+   {
+    "name": "Donné",
+    "family": "France58",
+    "src": "images/personnages/donne/france58-cutout.png",
+    "p": {
+     "x": 79.22,
+     "y": 85.82,
+     "h": 34.5,
+     "z": 29
+    }
+   },
+   {
+    "name": "Merlot",
+    "family": "France58",
+    "src": "images/personnages/merlot/france58-cutout.png",
+    "p": {
+     "x": 36.25,
+     "y": 81.73,
+     "h": 34.04,
+     "z": 7
+    }
+   },
+   {
+    "name": "Dauby",
+    "family": "France58",
+    "src": "images/personnages/dauby/france58-cutout.png",
+    "p": {
+     "x": 75.09,
+     "y": 88.59,
+     "h": 29.25,
+     "z": 29
     }
    }
   ]

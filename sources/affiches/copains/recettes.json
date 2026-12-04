@@ -781,34 +781,12 @@
   "members": [
    {
     "name": "Merlot",
-    "family": "Bouffetout",
-    "src": "images/personnages/merlot/bouffetout-cutout.png",
-    "p": {
-     "x": 22.94,
-     "y": 95.5,
-     "h": 48.46,
-     "z": 8
-    }
-   },
-   {
-    "name": "Merlot",
-    "family": "Izi Karaté",
-    "src": "images/personnages/merlot/izikarate-cutout.png",
-    "p": {
-     "x": 39.96,
-     "y": 95.5,
-     "h": 51.69,
-     "z": 9
-    }
-   },
-   {
-    "name": "Merlot",
     "family": "Minion",
     "src": "images/personnages/merlot/mignon-cutout.png",
     "p": {
-     "x": 53.23,
-     "y": 95.5,
-     "h": 63.26,
+     "x": 45.0,
+     "y": 87.5,
+     "h": 53.64,
      "z": 10
     }
    },
@@ -817,10 +795,10 @@
     "family": "Gaulois",
     "src": "images/personnages/merlot/gaulois-cutout.png",
     "p": {
-     "x": 64.72,
-     "y": 95.5,
-     "h": 50.9,
-     "z": 9
+     "x": 55.0,
+     "y": 87.5,
+     "h": 43.26,
+     "z": 10
     }
    },
    {
@@ -828,10 +806,43 @@
     "family": "Beauf",
     "src": "images/personnages/merlot/beauf-cutout.png",
     "p": {
-     "x": 77.06,
+     "x": 21.35,
      "y": 95.5,
-     "h": 29.89,
-     "z": 8
+     "h": 28.35,
+     "z": 28
+    }
+   },
+   {
+    "name": "Merlot",
+    "family": "Bouffetout",
+    "src": "images/personnages/merlot/bouffetout-cutout.png",
+    "p": {
+     "x": 39.09,
+     "y": 95.5,
+     "h": 46.14,
+     "z": 30
+    }
+   },
+   {
+    "name": "Merlot",
+    "family": "Izi Karaté",
+    "src": "images/personnages/merlot/izikarate-cutout.png",
+    "p": {
+     "x": 57.61,
+     "y": 95.5,
+     "h": 49.2,
+     "z": 30
+    }
+   },
+   {
+    "name": "Merlot",
+    "family": "France58",
+    "src": "images/personnages/merlot/france58-cutout.png",
+    "p": {
+     "x": 78.65,
+     "y": 95.5,
+     "h": 42.79,
+     "z": 28
     }
    }
   ]
@@ -1007,9 +1018,9 @@
     "family": "Capdag",
     "src": "images/personnages/petit/capdag-cutout.png",
     "p": {
-     "x": 13.44,
+     "x": 13.45,
      "y": 95.5,
-     "h": 38.05,
+     "h": 37.9,
      "z": 8
     }
    },
@@ -1048,12 +1059,12 @@
    },
    {
     "name": "Petit",
-    "family": "Gloriole",
+    "family": "GloryOwl",
     "src": "images/personnages/petit/gloriole-cutout.png",
     "p": {
-     "x": 86.56,
+     "x": 86.55,
      "y": 95.5,
-     "h": 54.46,
+     "h": 54.31,
      "z": 8
     }
    }

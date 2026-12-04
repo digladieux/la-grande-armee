@@ -151,6 +151,12 @@ export const characters: Character[] = [
         bust: { cx: 36, cy: 37, zoom: 2.0 },
         cutout: 'images/personnages/dim/gloriole-cutout.png',
       },
+      {
+        family: 'france58',
+        image: 'images/personnages/dim/france58-blanc.png',
+        bust: { cx: 73, cy: 52, zoom: 2.0 },
+        cutout: 'images/personnages/dim/france58-cutout.png',
+      },
     ],
   },
   {
@@ -229,6 +235,12 @@ export const characters: Character[] = [
         cutout: 'images/personnages/guigui/troubadour-cutout.png',
         video: 'images/personnages/guigui/troubadour-anim.mp4',
       },
+      {
+        family: 'france58',
+        image: 'images/personnages/guigui/france58-blanc.png',
+        bust: { cx: 45, cy: 29, zoom: 2.2 },
+        cutout: 'images/personnages/guigui/france58-cutout.png',
+      },
     ],
   },
   {
@@ -304,6 +316,12 @@ export const characters: Character[] = [
         bust: { cx: 50, cy: 41, zoom: 2.2 },
         cutout: 'images/personnages/dauby/gloriole-cutout.png',
       },
+      {
+        family: 'france58',
+        image: 'images/personnages/dauby/france58-blanc.png',
+        bust: { cx: 58, cy: 48, zoom: 1.9 },
+        cutout: 'images/personnages/dauby/france58-cutout.png',
+      },
     ],
   },
   {
@@ -351,6 +369,12 @@ export const characters: Character[] = [
         image: 'images/personnages/donne/capdag-blanc.png',
         bust: { cx: 52, cy: 52, zoom: 2.4 },
         cutout: 'images/personnages/donne/capdag-cutout.png',
+      },
+      {
+        family: 'france58',
+        image: 'images/personnages/donne/france58-blanc.png',
+        bust: { cx: 65, cy: 45, zoom: 2.2 },
+        cutout: 'images/personnages/donne/france58-cutout.png',
       },
     ],
   },
@@ -611,6 +635,12 @@ export const characters: Character[] = [
         bust: { cx: 54, cy: 36, zoom: 1.5 },
         cutout: 'images/personnages/merlot/mignon-cutout.png',
       },
+      {
+        family: 'france58',
+        image: 'images/personnages/merlot/france58-blanc.png',
+        bust: { cx: 51, cy: 32, zoom: 2.0 },
+        cutout: 'images/personnages/merlot/france58-cutout.png',
+      },
     ],
   },
   {
@@ -677,6 +707,12 @@ export const characters: Character[] = [
         image: 'images/personnages/nael/gloriole-blanc.png',
         bust: { cx: 47, cy: 53, zoom: 2.5 },
         cutout: 'images/personnages/nael/gloriole-cutout.png',
+      },
+      {
+        family: 'france58',
+        image: 'images/personnages/nael/france58-blanc.png',
+        bust: { cx: 55, cy: 53, zoom: 2.1 },
+        cutout: 'images/personnages/nael/france58-cutout.png',
       },
     ],
   },
@@ -835,6 +871,12 @@ export const characters: Character[] = [
         bust: { cx: 52, cy: 54, zoom: 2.4 },
         cutout: 'images/personnages/turquet/capdag-cutout.png',
       },
+      {
+        family: 'france58',
+        image: 'images/personnages/turquet/france58-blanc.png',
+        bust: { cx: 47, cy: 40, zoom: 2.0 },
+        cutout: 'images/personnages/turquet/france58-cutout.png',
+      },
     ],
   },
   {
@@ -907,6 +949,12 @@ export const characters: Character[] = [
         image: 'images/personnages/fred/gloriole-blanc.png',
         bust: { cx: 50, cy: 39, zoom: 2.1 },
         cutout: 'images/personnages/fred/gloriole-cutout.png',
+      },
+      {
+        family: 'france58',
+        image: 'images/personnages/fred/france58-blanc.png',
+        bust: { cx: 43, cy: 53, zoom: 2.2 },
+        cutout: 'images/personnages/fred/france58-cutout.png',
       },
     ],
   },

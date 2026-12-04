@@ -24,7 +24,7 @@ export const teaserProducts: Product[] = [
     color: 'yellow',
     image: 'images/boutique/affiches/izi-karate.webp',
     // Une affiche de famille différente à chaque visite (sources/boutique/visuels.mjs)
-    images: ['images/boutique/affiches/gaulois.webp', 'images/boutique/affiches/botefragile.webp', 'images/boutique/affiches/branquignol.webp', 'images/boutique/affiches/izi-karate.webp', 'images/boutique/affiches/ludick.webp', 'images/boutique/affiches/bouffetout.webp', 'images/boutique/affiches/gochofacho.webp', 'images/boutique/affiches/mignon.webp', 'images/boutique/affiches/beauf.webp', 'images/boutique/affiches/capdag.webp', 'images/boutique/affiches/troubadour.webp', 'images/boutique/affiches/gloriole.webp'],
+    images: ['images/boutique/affiches/gaulois.webp', 'images/boutique/affiches/botefragile.webp', 'images/boutique/affiches/branquignol.webp', 'images/boutique/affiches/izi-karate.webp', 'images/boutique/affiches/ludick.webp', 'images/boutique/affiches/bouffetout.webp', 'images/boutique/affiches/gochofacho.webp', 'images/boutique/affiches/mignon.webp', 'images/boutique/affiches/beauf.webp', 'images/boutique/affiches/capdag.webp', 'images/boutique/affiches/troubadour.webp', 'images/boutique/affiches/gloriole.webp', 'images/boutique/affiches/france58.webp'],
     href: '/creer-mon-affiche',
     description:
       "Tu choisis tes copains, leur tenue, le fond et le format : l'affiche se compose sous tes yeux, puis part à l'impression en haute définition.",

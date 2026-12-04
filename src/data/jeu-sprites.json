@@ -30,19 +30,19 @@
   "ratio": 0.47
  },
  "dim/mignon": {
-  "w": 211,
+  "w": 210,
   "h": 360,
-  "ratio": 0.585
+  "ratio": 0.584
  },
  "dim/beauf": {
-  "w": 210,
+  "w": 211,
   "h": 360,
   "ratio": 0.585
  },
  "dim/troubadour": {
   "w": 211,
   "h": 360,
-  "ratio": 0.586
+  "ratio": 0.585
  },
  "dim/capdag": {
   "w": 249,
@@ -82,17 +82,17 @@
  "guigui/mignon": {
   "w": 193,
   "h": 360,
-  "ratio": 0.537
+  "ratio": 0.535
  },
  "guigui/beauf": {
-  "w": 696,
+  "w": 698,
   "h": 360,
-  "ratio": 1.934
+  "ratio": 1.938
  },
  "guigui/troubadour": {
   "w": 196,
   "h": 360,
-  "ratio": 0.544
+  "ratio": 0.543
  },
  "dauby/botefragile": {
   "w": 107,
@@ -130,9 +130,9 @@
   "ratio": 0.619
  },
  "dauby/mignon": {
-  "w": 155,
+  "w": 154,
   "h": 360,
-  "ratio": 0.43
+  "ratio": 0.428
  },
  "donne/botefragile": {
   "w": 758,
@@ -157,7 +157,7 @@
  "donne/capdag": {
   "w": 321,
   "h": 360,
-  "ratio": 0.891
+  "ratio": 0.893
  },
  "lenoir/botefragile": {
   "w": 415,
@@ -202,7 +202,7 @@
  "aubin/capdag": {
   "w": 275,
   "h": 360,
-  "ratio": 0.763
+  "ratio": 0.764
  },
  "coco/botefragile": {
   "w": 150,
@@ -235,14 +235,14 @@
   "ratio": 0.834
  },
  "coco/mignon": {
-  "w": 118,
+  "w": 117,
   "h": 360,
-  "ratio": 0.328
+  "ratio": 0.326
  },
  "coco/beauf": {
-  "w": 315,
+  "w": 314,
   "h": 360,
-  "ratio": 0.875
+  "ratio": 0.874
  },
  "laurent/botefragile": {
   "w": 429,
@@ -270,9 +270,9 @@
   "ratio": 0.602
  },
  "laurent/capdag": {
-  "w": 238,
+  "w": 239,
   "h": 360,
-  "ratio": 0.662
+  "ratio": 0.663
  },
  "merlot/gaulois": {
   "w": 161,
@@ -290,14 +290,14 @@
   "ratio": 0.8
  },
  "merlot/beauf": {
-  "w": 326,
+  "w": 327,
   "h": 360,
-  "ratio": 0.906
+  "ratio": 0.908
  },
  "merlot/mignon": {
   "w": 134,
   "h": 360,
-  "ratio": 0.373
+  "ratio": 0.372
  },
  "nael/botefragile": {
   "w": 149,
@@ -330,9 +330,9 @@
   "ratio": 0.792
  },
  "nael/capdag": {
-  "w": 401,
+  "w": 402,
   "h": 360,
-  "ratio": 1.115
+  "ratio": 1.117
  },
  "petit/gaulois": {
   "w": 226,
@@ -352,7 +352,7 @@
  "petit/capdag": {
   "w": 228,
   "h": 360,
-  "ratio": 0.633
+  "ratio": 0.634
  },
  "szabo/branquignol": {
   "w": 271,
@@ -407,12 +407,12 @@
  "turquet/beauf": {
   "w": 210,
   "h": 360,
-  "ratio": 0.583
+  "ratio": 0.582
  },
  "turquet/capdag": {
-  "w": 292,
+  "w": 293,
   "h": 360,
-  "ratio": 0.812
+  "ratio": 0.814
  },
  "fred/izikarate": {
   "w": 284,
@@ -440,14 +440,14 @@
   "ratio": 1.724
  },
  "fred/capdag": {
-  "w": 258,
+  "w": 259,
   "h": 360,
-  "ratio": 0.717
+  "ratio": 0.718
  },
  "fred/troubadour": {
   "w": 236,
   "h": 360,
-  "ratio": 0.656
+  "ratio": 0.655
  },
  "fred/beauf": {
   "w": 167,
@@ -485,9 +485,9 @@
   "ratio": 0.645
  },
  "theo/troubadour": {
-  "w": 244,
+  "w": 243,
   "h": 360,
-  "ratio": 0.677
+  "ratio": 0.676
  },
  "rene/branquignol": {
   "w": 422,
@@ -522,7 +522,7 @@
  "dim/gloriole": {
   "w": 199,
   "h": 360,
-  "ratio": 0.554
+  "ratio": 0.553
  },
  "dauby/gloriole": {
   "w": 256,
@@ -532,10 +532,10 @@
  "coco/gloriole": {
   "w": 241,
   "h": 360,
-  "ratio": 0.669
+  "ratio": 0.67
  },
  "nael/gloriole": {
-  "w": 312,
+  "w": 313,
   "h": 360,
   "ratio": 0.868
  },
@@ -547,6 +547,46 @@
  "fred/gloriole": {
   "w": 256,
   "h": 360,
-  "ratio": 0.711
+  "ratio": 0.712
+ },
+ "fred/france58": {
+  "w": 280,
+  "h": 360,
+  "ratio": 0.777
+ },
+ "merlot/france58": {
+  "w": 386,
+  "h": 360,
+  "ratio": 1.072
+ },
+ "turquet/france58": {
+  "w": 196,
+  "h": 360,
+  "ratio": 0.545
+ },
+ "nael/france58": {
+  "w": 269,
+  "h": 360,
+  "ratio": 0.748
+ },
+ "guigui/france58": {
+  "w": 240,
+  "h": 360,
+  "ratio": 0.667
+ },
+ "dim/france58": {
+  "w": 281,
+  "h": 360,
+  "ratio": 0.782
+ },
+ "dauby/france58": {
+  "w": 310,
+  "h": 360,
+  "ratio": 0.86
+ },
+ "donne/france58": {
+  "w": 327,
+  "h": 360,
+  "ratio": 0.909
  }
 }

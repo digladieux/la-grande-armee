@@ -35,6 +35,15 @@ export default function ModelesAffiches({ modeles }: { modeles: Modele[] }) {
     return () => clearTimeout(t);
   }, [ajoute]);
   const [ouvert, setOuvert] = useState(false);
+  // Arrivée depuis une affiche toute faite (accueil : …/creer-mon-affiche?modele=<famille>) : fenêtre ouverte sur ce modèle
+  useEffect(() => {
+    const voulu = new URLSearchParams(location.search).get('modele');
+    const m = voulu && modeles.find((x) => x.id === voulu);
+    if (!m) return;
+    setKind(m.kind);
+    setId(m.id);
+    setOuvert(true);
+  }, []);
   // Lien « Retoucher ce modèle » : seulement pour Elora (page ouverte avec ?retouche)
   const [admin, setAdmin] = useState(false);
   useEffect(() => setAdmin(new URLSearchParams(location.search).has('retouche')), []);
@@ -49,18 +58,32 @@ export default function ModelesAffiches({ modeles }: { modeles: Modele[] }) {
   // Téléphone / tablette : on fait glisser les affiches (le menu déroulant reste sur ordinateur)
   const swipe = useRef<HTMLUListElement>(null);
   const idx = Math.max(0, liste.findIndex((m) => m.id === modele?.id));
+  // Défilement en boucle : copie de la dernière affiche avant la première et de la première après la dernière ;
+  // arrivé sur une copie, on saute (sans animation) sur la vraie, ce qui donne une boucle sans fin.
+  const boucle = liste.length > 1;
+  const cases = boucle ? [liste[liste.length - 1], ...liste, liste[0]] : liste;
+  const decal = boucle ? 1 : 0;
   useEffect(() => {
     const el = swipe.current;
     if (!el || !ouvert) return;
-    const cible = idx * el.clientWidth;
-    if (Math.abs(el.scrollLeft - cible) > 4) el.scrollTo({ left: cible });
+    const cible = (idx + decal) * el.clientWidth;
+    if (Math.abs(el.scrollLeft - cible) > 4) el.scrollTo({ left: cible, behavior: 'instant' as ScrollBehavior });
   }, [ouvert, kind]);
+  const arret = useRef<ReturnType<typeof setTimeout>>();
   const onSwipe = () => {
     const el = swipe.current;
     if (!el) return;
-    const i = Math.round(el.scrollLeft / el.clientWidth);
-    const m = liste[i];
+    const w = el.clientWidth;
+    const i = Math.round(el.scrollLeft / w);
+    const n = liste.length;
+    const m = liste[(((i - decal) % n) + n) % n];
     if (m && m.id !== modele?.id) choisir(m.id);
+    clearTimeout(arret.current);
+    if (boucle && (i === 0 || i === n + 1)) {
+      arret.current = setTimeout(() => {
+        el.scrollTo({ left: (i === 0 ? n : 1) * w, behavior: 'instant' as ScrollBehavior });
+      }, 120);
+    }
   };
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   if (!modele) return null;
@@ -172,8 +195,8 @@ export default function ModelesAffiches({ modeles }: { modeles: Modele[] }) {
         )}
         <div class="modeles__swipe-wrap">
           <ul class="modeles__swipe" ref={swipe} onScroll={onSwipe} aria-label={kind === 'famille' ? 'Familles : fais glisser' : 'Copains : fais glisser'}>
-            {liste.map((m) => (
-              <li key={m.id}>
+            {cases.map((m, i) => (
+              <li key={`${m.id}-${i}`} aria-hidden={boucle && (i === 0 || i === cases.length - 1) ? 'true' : undefined}>
                 {ouvert && <img src={m.preview} alt={`Affiche toute faite : ${m.kind === 'famille' ? `famille ${m.name}` : `${m.name} dans toutes ses familles`}`} width={1400} height={990} loading="lazy" decoding="async" />}
                 <span>{m.kind === 'famille' ? `Famille ${m.name}` : m.name}</span>
               </li>

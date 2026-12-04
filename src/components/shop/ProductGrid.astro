@@ -145,5 +145,9 @@ const href = (p: Product) => {
   document.querySelectorAll<HTMLImageElement>('img[data-tourne]').forEach((img) => {
     const liste: string[] = JSON.parse(img.dataset.tourne!);
     img.src = liste[Math.floor(Math.random() * liste.length)];
+    // Affiche toute faite d'une famille : le clic ouvre directement les modèles tout faits sur cette famille
+    const famille = img.src.match(/boutique\/affiches\/([a-z-]+)\.webp/)?.[1];
+    const lien = img.closest<HTMLAnchorElement>('a[href*="creer-mon-affiche"]');
+    if (famille && lien) lien.href = `${lien.href.split(/[?#]/)[0]}?modele=${famille}`;
   });
 </script>
