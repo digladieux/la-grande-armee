@@ -81,9 +81,9 @@
     "family": "Botéfragile",
     "src": "images/personnages/coco/botefragile-cutout.png",
     "p": {
-     "x": 42.83,
-     "y": 88.82,
-     "h": 42.95,
+     "x": 34.03,
+     "y": 85.86,
+     "h": 38.35,
      "z": 9
     }
    },
@@ -92,9 +92,9 @@
     "family": "Gaucho Facho",
     "src": "images/personnages/coco/gochofacho-cutout.png",
     "p": {
-     "x": 12.7,
-     "y": 86.86,
-     "h": 49.75,
+     "x": 11.42,
+     "y": 85.5,
+     "h": 44.42,
      "z": 10
     }
    },
@@ -103,9 +103,9 @@
     "family": "Bouffetout",
     "src": "images/personnages/coco/bouffetout-cutout.png",
     "p": {
-     "x": 76.66,
-     "y": 86.73,
-     "h": 39.07,
+     "x": 84.38,
+     "y": 87.08,
+     "h": 34.88,
      "z": 9
     }
    },
@@ -114,9 +114,9 @@
     "family": "Troubadour",
     "src": "images/personnages/coco/troubadour-cutout.png",
     "p": {
-     "x": 27.53,
-     "y": 91.55,
-     "h": 47.19,
+     "x": 21.37,
+     "y": 91.65,
+     "h": 37.62,
      "z": 29
     }
    },
@@ -125,8 +125,8 @@
     "family": "Ludick",
     "src": "images/personnages/coco/joystick-cutout.png",
     "p": {
-     "x": 59.44,
-     "y": 84.5,
+     "x": 70.85,
+     "y": 78.64,
      "h": 50.48,
      "z": 8
     }
@@ -136,10 +136,43 @@
     "family": "Gaulois",
     "src": "images/personnages/coco/gaulois-cutout.png",
     "p": {
-     "x": 90.89,
-     "y": 87.65,
-     "h": 28.41,
+     "x": 92.37,
+     "y": 90.81,
+     "h": 25.37,
      "z": 29
+    }
+   },
+   {
+    "name": "Coco",
+    "family": "GloryOwl",
+    "src": "images/personnages/coco/gloriole-cutout.png",
+    "p": {
+     "x": 44.77,
+     "y": 87.04,
+     "h": 39.7,
+     "z": 39
+    }
+   },
+   {
+    "name": "Coco",
+    "family": "Beauf",
+    "src": "images/personnages/coco/beauf-cutout.png",
+    "p": {
+     "x": 57.55,
+     "y": 88.05,
+     "h": 41.66,
+     "z": 37
+    }
+   },
+   {
+    "name": "Coco",
+    "family": "Minion",
+    "src": "images/personnages/coco/mignon-cutout.png",
+    "p": {
+     "x": 67.98,
+     "y": 86.87,
+     "h": 40.09,
+     "z": 38
     }
    }
   ]
@@ -159,9 +192,9 @@
     "family": "Izi Karaté",
     "src": "images/personnages/dauby/izikarate-cutout.png",
     "p": {
-     "x": 59.66,
-     "y": 87.81,
-     "h": 36.22,
+     "x": 69.25,
+     "y": 85.45,
+     "h": 32.34,
      "z": 31
     }
    },
@@ -170,9 +203,9 @@
     "family": "Troubadour",
     "src": "images/personnages/dauby/troubadour-cutout.png",
     "p": {
-     "x": 28.68,
-     "y": 86.65,
-     "h": 47.02,
+     "x": 23.09,
+     "y": 87.26,
+     "h": 41.98,
      "z": 9
     }
    },
@@ -181,9 +214,9 @@
     "family": "Botéfragile",
     "src": "images/personnages/dauby/botefragile-cutout.png",
     "p": {
-     "x": 71.37,
-     "y": 86.68,
-     "h": 43.14,
+     "x": 78.7,
+     "y": 82.18,
+     "h": 38.52,
      "z": 10
     }
    },
@@ -203,10 +236,10 @@
     "family": "Capdag",
     "src": "images/personnages/dauby/capdag-cutout.png",
     "p": {
-     "x": 82.28,
-     "y": 91.09,
+     "x": 87.2,
+     "y": 91.63,
      "h": 32.51,
-     "z": 8
+     "z": 42
     }
    },
    {
@@ -214,9 +247,9 @@
     "family": "Bouffetout",
     "src": "images/personnages/dauby/bouffetout-cutout.png",
     "p": {
-     "x": 12.45,
-     "y": 88.33,
-     "h": 39.52,
+     "x": 9.67,
+     "y": 85.23,
+     "h": 35.29,
      "z": 30
     }
    },
@@ -225,10 +258,43 @@
     "family": "Gaulois",
     "src": "images/personnages/dauby/gaulois-cutout.png",
     "p": {
-     "x": 45.98,
-     "y": 87.19,
-     "h": 38.19,
+     "x": 47.73,
+     "y": 84.77,
+     "h": 30.44,
      "z": 30
+    }
+   },
+   {
+    "name": "Dauby",
+    "family": "France58",
+    "src": "images/personnages/dauby/france58-cutout.png",
+    "p": {
+     "x": 66.02,
+     "y": 90.92,
+     "h": 26.75,
+     "z": 39
+    }
+   },
+   {
+    "name": "Dauby",
+    "family": "GloryOwl",
+    "src": "images/personnages/dauby/gloriole-cutout.png",
+    "p": {
+     "x": 57.77,
+     "y": 83.47,
+     "h": 39.61,
+     "z": 8
+    }
+   },
+   {
+    "name": "Dauby",
+    "family": "Minion",
+    "src": "images/personnages/dauby/mignon-cutout.png",
+    "p": {
+     "x": 34.23,
+     "y": 85.98,
+     "h": 36.38,
+     "z": 41
     }
    }
   ]
@@ -248,8 +314,8 @@
     "family": "Minion",
     "src": "images/personnages/dim/mignon-cutout.png",
     "p": {
-     "x": 30.93,
-     "y": 78.35,
+     "x": 27.49,
+     "y": 77.91,
      "h": 37.57,
      "z": 8
     }
@@ -259,8 +325,8 @@
     "family": "Troubadour",
     "src": "images/personnages/dim/troubadour-cutout.png",
     "p": {
-     "x": 39.82,
-     "y": 84.92,
+     "x": 36.65,
+     "y": 84.24,
      "h": 36.47,
      "z": 9
     }
@@ -270,8 +336,8 @@
     "family": "Beauf",
     "src": "images/personnages/dim/beauf-cutout.png",
     "p": {
-     "x": 47.34,
-     "y": 81.86,
+     "x": 50.45,
+     "y": 81.05,
      "h": 38.09,
      "z": 10
     }
@@ -281,9 +347,9 @@
     "family": "Izi Karaté",
     "src": "images/personnages/dim/izikarate-cutout.png",
     "p": {
-     "x": 66.73,
-     "y": 77.75,
-     "h": 36.65,
+     "x": 67.64,
+     "y": 76.43,
+     "h": 32.72,
      "z": 9
     }
    },
@@ -292,8 +358,8 @@
     "family": "Bouffetout",
     "src": "images/personnages/dim/bouffetout-cutout.png",
     "p": {
-     "x": 77.62,
-     "y": 77.54,
+     "x": 79.34,
+     "y": 77.76,
      "h": 34.58,
      "z": 8
     }
@@ -303,9 +369,9 @@
     "family": "Gaulois",
     "src": "images/personnages/dim/gaulois-cutout.png",
     "p": {
-     "x": 17.5,
-     "y": 83.91,
-     "h": 36.15,
+     "x": 16.08,
+     "y": 87.78,
+     "h": 32.28,
      "z": 28
     }
    },
@@ -314,8 +380,8 @@
     "family": "Ludick",
     "src": "images/personnages/dim/ludick-cutout.png",
     "p": {
-     "x": 92.95,
-     "y": 79.3,
+     "x": 93.24,
+     "y": 78.75,
      "h": 36.73,
      "z": 29
     }
@@ -325,9 +391,9 @@
     "family": "Branquignol",
     "src": "images/personnages/dim/branquignol-cutout.png",
     "p": {
-     "x": 56.25,
-     "y": 85.57,
-     "h": 43.72,
+     "x": 58.64,
+     "y": 83.13,
+     "h": 34.85,
      "z": 30
     }
    },
@@ -336,9 +402,9 @@
     "family": "Botéfragile",
     "src": "images/personnages/dim/botefragile-cutout.png",
     "p": {
-     "x": 83.38,
-     "y": 83.81,
-     "h": 37.94,
+     "x": 85.26,
+     "y": 82.59,
+     "h": 33.87,
      "z": 29
     }
    },
@@ -347,10 +413,32 @@
     "family": "Capdag",
     "src": "images/personnages/dim/capdag-cutout.png",
     "p": {
-     "x": 6.86,
-     "y": 74.71,
-     "h": 32.18,
+     "x": 7.4,
+     "y": 77.5,
+     "h": 28.73,
      "z": 7
+    }
+   },
+   {
+    "name": "Dim",
+    "family": "France58",
+    "src": "images/personnages/dim/france58-cutout.png",
+    "p": {
+     "x": 69.4,
+     "y": 95.63,
+     "h": 32.61,
+     "z": 31
+    }
+   },
+   {
+    "name": "Dim",
+    "family": "GloryOwl",
+    "src": "images/personnages/dim/gloriole-cutout.png",
+    "p": {
+     "x": 44.63,
+     "y": 83.17,
+     "h": 32.61,
+     "z": 32
     }
    }
   ]
@@ -372,7 +460,7 @@
     "p": {
      "x": 24.19,
      "y": 93.46,
-     "h": 38.5,
+     "h": 34.38,
      "z": 8
     }
    },
@@ -392,9 +480,9 @@
     "family": "Izi Karaté",
     "src": "images/personnages/donne/izikarate-cutout.png",
     "p": {
-     "x": 39.59,
-     "y": 92.21,
-     "h": 57.56,
+     "x": 38.5,
+     "y": 91.54,
+     "h": 51.39,
      "z": 10
     }
    },
@@ -403,9 +491,9 @@
     "family": "Gaucho Facho",
     "src": "images/personnages/donne/gochofacho-cutout.png",
     "p": {
-     "x": 61.45,
-     "y": 94.36,
-     "h": 53.18,
+     "x": 54.61,
+     "y": 90.14,
+     "h": 42.39,
      "z": 9
     }
    },
@@ -416,8 +504,19 @@
     "p": {
      "x": 12.06,
      "y": 93.21,
-     "h": 40.79,
+     "h": 36.42,
      "z": 8
+    }
+   },
+   {
+    "name": "Donné",
+    "family": "France58",
+    "src": "images/personnages/donne/france58-cutout.png",
+    "p": {
+     "x": 66.32,
+     "y": 85.22,
+     "h": 36.53,
+     "z": 7
     }
    }
   ],
@@ -450,9 +549,9 @@
     "family": "Troubadour",
     "src": "images/personnages/fred/troubadour-cutout.png",
     "p": {
-     "x": 14.05,
-     "y": 83.28,
-     "h": 47.72,
+     "x": 11.76,
+     "y": 86.63,
+     "h": 42.61,
      "z": 8
     }
    },
@@ -461,9 +560,9 @@
     "family": "Gaulois",
     "src": "images/personnages/fred/gaulois-cutout.png",
     "p": {
-     "x": 26.32,
-     "y": 82.63,
-     "h": 50.26,
+     "x": 22.84,
+     "y": 83.57,
+     "h": 40.07,
      "z": 9
     }
    },
@@ -472,10 +571,10 @@
     "family": "Bouffetout",
     "src": "images/personnages/fred/bouffetout-cutout.png",
     "p": {
-     "x": 42.06,
-     "y": 89.03,
-     "h": 52.36,
-     "z": 10
+     "x": 55.68,
+     "y": 88.4,
+     "h": 41.74,
+     "z": 6
     }
    },
    {
@@ -483,10 +582,10 @@
     "family": "Capdag",
     "src": "images/personnages/fred/capdag-cutout.png",
     "p": {
-     "x": 57.26,
-     "y": 82.37,
-     "h": 33.57,
-     "z": 9
+     "x": 39.71,
+     "y": 90.77,
+     "h": 26.76,
+     "z": 35
     }
    },
    {
@@ -494,9 +593,9 @@
     "family": "Izi Karaté",
     "src": "images/personnages/fred/izikarate-cutout.png",
     "p": {
-     "x": 77.36,
-     "y": 85.96,
-     "h": 47.42,
+     "x": 80.58,
+     "y": 87.78,
+     "h": 37.8,
      "z": 8
     }
    },
@@ -505,9 +604,9 @@
     "family": "Branquignol",
     "src": "images/personnages/fred/branquignol-cutout.png",
     "p": {
-     "x": 85.93,
-     "y": 88.74,
-     "h": 24.35,
+     "x": 88.31,
+     "y": 89.94,
+     "h": 19.41,
      "z": 30
     }
    },
@@ -516,10 +615,43 @@
     "family": "Ludick",
     "src": "images/personnages/fred/ludick-cutout.png",
     "p": {
-     "x": 51.84,
-     "y": 93.08,
-     "h": 26.15,
+     "x": 15.04,
+     "y": 93.53,
+     "h": 23.35,
      "z": 30
+    }
+   },
+   {
+    "name": "Fred",
+    "family": "Beauf",
+    "src": "images/personnages/fred/beauf-cutout.png",
+    "p": {
+     "x": 32.94,
+     "y": 86.08,
+     "h": 51.32,
+     "z": 31
+    }
+   },
+   {
+    "name": "Fred",
+    "family": "France58",
+    "src": "images/personnages/fred/france58-cutout.png",
+    "p": {
+     "x": 64.17,
+     "y": 88.35,
+     "h": 29.12,
+     "z": 32
+    }
+   },
+   {
+    "name": "Fred",
+    "family": "GloryOwl",
+    "src": "images/personnages/fred/gloriole-cutout.png",
+    "p": {
+     "x": 90.41,
+     "y": 82.44,
+     "h": 40.91,
+     "z": 7
     }
    }
   ]
@@ -539,8 +671,8 @@
     "family": "Gaucho Facho",
     "src": "images/personnages/guigui/gochofacho-cutout.png",
     "p": {
-     "x": 22.42,
-     "y": 80.69,
+     "x": 20.09,
+     "y": 81.07,
      "h": 36.17,
      "z": 8
     }
@@ -550,8 +682,8 @@
     "family": "Izi Karaté",
     "src": "images/personnages/guigui/izikarate-cutout.png",
     "p": {
-     "x": 64.58,
-     "y": 86.22,
+     "x": 69.49,
+     "y": 86,
      "h": 38.66,
      "z": 32
     }
@@ -561,8 +693,8 @@
     "family": "Bouffetout",
     "src": "images/personnages/guigui/bouffetout-cutout.png",
     "p": {
-     "x": 33.44,
-     "y": 84.64,
+     "x": 29.92,
+     "y": 83.77,
      "h": 35.31,
      "z": 10
     }
@@ -583,8 +715,8 @@
     "family": "Troubadour",
     "src": "images/personnages/guigui/troubadour-cutout.png",
     "p": {
-     "x": 53.42,
-     "y": 82.29,
+     "x": 49.2,
+     "y": 84.64,
      "h": 46.49,
      "z": 8
     }
@@ -594,8 +726,8 @@
     "family": "Botéfragile",
     "src": "images/personnages/guigui/botefragile-cutout.png",
     "p": {
-     "x": 81.14,
-     "y": 83.62,
+     "x": 83.82,
+     "y": 83.96,
      "h": 37.01,
      "z": 31
     }
@@ -616,8 +748,8 @@
     "family": "Ludick",
     "src": "images/personnages/guigui/joystick-cutout.png",
     "p": {
-     "x": 44.79,
-     "y": 88.94,
+     "x": 40.87,
+     "y": 89.33,
      "h": 28.87,
      "z": 30
     }
@@ -631,6 +763,17 @@
      "y": 45.44,
      "h": 22.5,
      "z": 29
+    }
+   },
+   {
+    "name": "Guigui",
+    "family": "France58",
+    "src": "images/personnages/guigui/france58-cutout.png",
+    "p": {
+     "x": 62.37,
+     "y": 86.15,
+     "h": 40.91,
+     "z": 7
     }
    }
   ]
@@ -784,8 +927,8 @@
     "family": "Minion",
     "src": "images/personnages/merlot/mignon-cutout.png",
     "p": {
-     "x": 45.0,
-     "y": 87.5,
+     "x": 9.9,
+     "y": 92.25,
      "h": 53.64,
      "z": 10
     }
@@ -795,8 +938,8 @@
     "family": "Gaulois",
     "src": "images/personnages/merlot/gaulois-cutout.png",
     "p": {
-     "x": 55.0,
-     "y": 87.5,
+     "x": 55.55,
+     "y": 90.84,
      "h": 43.26,
      "z": 10
     }
@@ -806,8 +949,8 @@
     "family": "Beauf",
     "src": "images/personnages/merlot/beauf-cutout.png",
     "p": {
-     "x": 21.35,
-     "y": 95.5,
+     "x": 21.79,
+     "y": 92.61,
      "h": 28.35,
      "z": 28
     }
@@ -817,8 +960,8 @@
     "family": "Bouffetout",
     "src": "images/personnages/merlot/bouffetout-cutout.png",
     "p": {
-     "x": 39.09,
-     "y": 95.5,
+     "x": 38.6,
+     "y": 93.77,
      "h": 46.14,
      "z": 30
     }
@@ -828,10 +971,10 @@
     "family": "Izi Karaté",
     "src": "images/personnages/merlot/izikarate-cutout.png",
     "p": {
-     "x": 57.61,
-     "y": 95.5,
+     "x": 68.55,
+     "y": 91.34,
      "h": 49.2,
-     "z": 30
+     "z": 8
     }
    },
    {
@@ -839,10 +982,10 @@
     "family": "France58",
     "src": "images/personnages/merlot/france58-cutout.png",
     "p": {
-     "x": 78.65,
-     "y": 95.5,
+     "x": 82.86,
+     "y": 90.52,
      "h": 42.79,
-     "z": 28
+     "z": 9
     }
    }
   ]
@@ -929,8 +1072,8 @@
     "family": "Gaulois",
     "src": "images/personnages/nael/gaulois-cutout.png",
     "p": {
-     "x": 12.04,
-     "y": 85.51,
+     "x": 7.76,
+     "y": 85.55,
      "h": 34.05,
      "z": 8
     }
@@ -940,10 +1083,10 @@
     "family": "Botéfragile",
     "src": "images/personnages/nael/botefragile-cutout.png",
     "p": {
-     "x": 28.82,
-     "y": 87.54,
-     "h": 50.56,
-     "z": 9
+     "x": 19.75,
+     "y": 86.35,
+     "h": 45.14,
+     "z": 7
     }
    },
    {
@@ -951,8 +1094,8 @@
     "family": "Ludick",
     "src": "images/personnages/nael/ludick-cutout.png",
     "p": {
-     "x": 44.26,
-     "y": 86.04,
+     "x": 47.65,
+     "y": 85.64,
      "h": 36.75,
      "z": 10
     }
@@ -1000,6 +1143,28 @@
      "h": 29.5,
      "z": 30
     }
+   },
+   {
+    "name": "Nael",
+    "family": "France58",
+    "src": "images/personnages/nael/france58-cutout.png",
+    "p": {
+     "x": 28.54,
+     "y": 87.31,
+     "h": 29.12,
+     "z": 31
+    }
+   },
+   {
+    "name": "Nael",
+    "family": "GloryOwl",
+    "src": "images/personnages/nael/gloriole-cutout.png",
+    "p": {
+     "x": 34.33,
+     "y": 86.04,
+     "h": 26,
+     "z": 32
+    }
    }
   ]
  },
@@ -1032,7 +1197,7 @@
      "x": 32.53,
      "y": 95.5,
      "h": 47.45,
-     "z": 9
+     "z": 7
     }
    },
    {
@@ -1175,8 +1340,8 @@
     "family": "Gaucho Facho",
     "src": "images/personnages/turquet/gochofacho-cutout.png",
     "p": {
-     "x": 69.33,
-     "y": 86.2,
+     "x": 72.41,
+     "y": 86.77,
      "h": 53.19,
      "z": 8
     }
@@ -1186,8 +1351,8 @@
     "family": "Izi Karaté",
     "src": "images/personnages/turquet/izikarate-cutout.png",
     "p": {
-     "x": 28.13,
-     "y": 85.7,
+     "x": 25.24,
+     "y": 85.85,
      "h": 44.9,
      "z": 8
     }
@@ -1197,8 +1362,8 @@
     "family": "Bouffetout",
     "src": "images/personnages/turquet/bouffetout-cutout.png",
     "p": {
-     "x": 38.52,
-     "y": 85.98,
+     "x": 35.34,
+     "y": 86.49,
      "h": 44.26,
      "z": 10
     }
@@ -1219,8 +1384,8 @@
     "family": "Branquignol",
     "src": "images/personnages/turquet/branquignol-cutout.png",
     "p": {
-     "x": 10.46,
-     "y": 85.94,
+     "x": 8,
+     "y": 86.19,
      "h": 45.83,
      "z": 8,
      "flip": true
@@ -1231,8 +1396,8 @@
     "family": "Botéfragile",
     "src": "images/personnages/turquet/botefragile-cutout.png",
     "p": {
-     "x": 56.61,
-     "y": 86.47,
+     "x": 50.96,
+     "y": 87.63,
      "h": 44.48,
      "z": 8
     }
@@ -1242,8 +1407,8 @@
     "family": "Capdag",
     "src": "images/personnages/turquet/capdag-cutout.png",
     "p": {
-     "x": 47.47,
-     "y": 90.6,
+     "x": 43.97,
+     "y": 91.1,
      "h": 33.59,
      "z": 29
     }
@@ -1268,6 +1433,17 @@
      "y": 41.31,
      "h": 35.04,
      "z": 29
+    }
+   },
+   {
+    "name": "Turquet",
+    "family": "France58",
+    "src": "images/personnages/turquet/france58-cutout.png",
+    "p": {
+     "x": 60.66,
+     "y": 88.34,
+     "h": 36.53,
+     "z": 31
     }
    }
   ]

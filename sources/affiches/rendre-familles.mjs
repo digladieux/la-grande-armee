@@ -3,12 +3,16 @@
 // page /commande/affiche, puis export JPEG A3 paysage 300 dpi → sources/affiches/familles/<famille>.jpg
 // Prérequis : serveur local lancé (npm run dev) et Playwright (chemin du module dans PLAYWRIGHT si non installé ici).
 //   node sources/affiches/rendre-familles.mjs [url du site] [famille ...]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
+// --fonds : fonds des affiches animées (fonds-animes.json, scripts/affiches-animees.py) → familles/fonds/<famille>.jpg
 const copains = process.argv.includes('--copains');
-const dir = new URL(copains ? './copains/' : './familles/', import.meta.url);
-const recettes = JSON.parse(readFileSync(new URL('recettes.json', dir)));
-const [site = 'http://localhost:4321', ...seules] = process.argv.slice(2).filter((a) => a !== '--copains');
+const fonds = process.argv.includes('--fonds');
+const dir0 = new URL(copains ? './copains/' : './familles/', import.meta.url);
+const recettes = JSON.parse(readFileSync(new URL(fonds ? 'fonds-animes.json' : 'recettes.json', dir0)));
+const dir = fonds ? new URL('./fonds/', dir0) : dir0;
+if (fonds) mkdirSync(dir, { recursive: true });
+const [site = 'http://localhost:4321', ...seules] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const encode = (r) => Buffer.from(JSON.stringify(r)).toString('base64url');
 const liens = {};
 const { webkit } = await import(process.env.PLAYWRIGHT ?? 'playwright');
@@ -30,5 +34,5 @@ for (const [fam, r] of Object.entries(recettes)) {
   writeFileSync(new URL(`${fam}.jpg`, dir), Buffer.from(data.split(',')[1], 'base64'));
   console.log(fam, 'ok');
 }
-writeFileSync(new URL('liens.json', dir), JSON.stringify(liens, null, 1));
+if (!fonds) writeFileSync(new URL('liens.json', dir), JSON.stringify(liens, null, 1));
 await b.close();

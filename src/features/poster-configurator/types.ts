@@ -84,7 +84,7 @@ export interface PosterState {
 }
 
 /** Nombre maximum de copains selon l'orientation. */
-export const MAX_CHARACTERS: Record<Orientation, number> = { portrait: 6, paysage: 10 };
+export const MAX_CHARACTERS: Record<Orientation, number> = { portrait: 6, paysage: 14 };
 /** Au-delà, on suggère le format paysage. */
 export const LANDSCAPE_HINT_FROM = 4;
 

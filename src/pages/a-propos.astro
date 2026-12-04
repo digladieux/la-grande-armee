@@ -8,6 +8,9 @@ const cartes = [
   { src: 'turquet/beauf-decor.webp', nom: 'Famille Beauf', tourne: -5 },
   { src: 'dauby/troubadour-decor.webp', nom: 'Famille Troubadour', tourne: 2 },
   { src: 'aubin/capdag-decor.webp', nom: 'Famille Capdag', tourne: 6 },
+  { src: 'coco/mignon-decor.webp', nom: 'Famille Minion', tourne: -3 },
+  { src: 'dauby/gloriole-decor.webp', nom: 'Famille GloryOwl', tourne: 4 },
+  { src: 'fred/france58-decor.webp', nom: 'Famille France58', tourne: -4 },
 ];
 ---
 
@@ -20,8 +23,8 @@ const cartes = [
     <article class="apropos__texte">
       <p>L'hiver dernier, j'ai dessiné un jeu des 7 familles plein de private jokes.</p>
       <p>
-        Cette année, nouvelles inspirations : la famille Beauf, la famille Troubadour, la famille Capdag au Cap d'Agde
-        et la famille GloryOwl.
+        Cette année, nouvelles inspirations : la famille Beauf, la famille Troubadour, la famille Capdag au Cap d'Agde,
+        la famille GloryOwl et la famille France58.
       </p>
       <p>Bonne découverte des nouveaux personnages et des nouvelles familles, et amusez-vous bien !</p>
 
@@ -77,8 +80,8 @@ const cartes = [
     position: sticky;
     top: 100px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px 18px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px 16px;
   }
   .apropos__carte {
     margin: 0;
@@ -87,11 +90,6 @@ const cartes = [
     justify-items: center;
     transform: rotate(var(--r));
     transition: transform 0.25s ease;
-  }
-  .apropos__carte:nth-child(3) {
-    grid-column: 1 / -1;
-    width: 50%;
-    justify-self: center;
   }
   .apropos__carte:hover {
     transform: rotate(0deg) translateY(-4px);
@@ -116,10 +114,6 @@ const cartes = [
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       padding-inline: 6px;
-    }
-    .apropos__carte:nth-child(3) {
-      grid-column: auto;
-      width: auto;
     }
     .apropos__carte {
       transform: rotate(calc(var(--r) * 0.5));

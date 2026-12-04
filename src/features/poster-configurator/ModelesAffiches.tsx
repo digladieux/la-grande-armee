@@ -7,7 +7,55 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { encodeRecette, type Recette, type PrintFormat } from '../commande/recette';
 import { ajouterAuPanier } from '../commande/panier';
 import { FORMATS } from './types';
+import animees from '@/data/affiches-animees.json';
 import './modeles.css';
+
+interface Calque {
+  src: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  z: number;
+  flip: boolean;
+}
+interface Animee {
+  fond: string;
+  videos: (Calque & { slug: string })[];
+  /** Copains fixes, objets et accessoires, à leur profondeur (un copain fixe devant un animé reste devant). */
+  calques?: Calque[];
+}
+const ANIMEES = animees as Record<string, Animee>;
+
+/** Affiche toute faite + bouton ▶︎ : les copains qui ont une vidéo s'animent à leur place (scripts/affiches-animees.py). */
+function Affiche({ m, base, joue, onJoue, lazy }: { m: Modele; base: string; joue: boolean; onJoue: (v: boolean) => void; lazy?: boolean }) {
+  const a = m.kind === 'famille' ? ANIMEES[m.id] : undefined;
+  const alt = `Affiche toute faite : ${m.kind === 'famille' ? `famille ${m.name}` : `${m.name} dans toutes ses familles`}`;
+  return (
+    <div class={`affiche-anim ${joue && a ? 'is-joue' : ''}`}>
+      <img src={m.preview} alt={alt} width={1400} height={990} loading={lazy ? 'lazy' : undefined} decoding="async" />
+      {a && joue && (
+        <div class="affiche-anim__scene" aria-hidden="true">
+          <img class="affiche-anim__fond" src={base + a.fond} alt="" />
+          {[...(a.calques ?? []), ...a.videos].map((v) => (
+            <img
+              key={v.src}
+              class="affiche-anim__perso"
+              src={base + v.src}
+              alt=""
+              style={{ left: `${v.x}%`, top: `${v.y}%`, width: `${v.w}%`, height: `${v.h}%`, zIndex: v.z, transform: v.flip ? 'scaleX(-1)' : undefined }}
+            />
+          ))}
+        </div>
+      )}
+      {a && (
+        <button type="button" class="affiche-anim__btn" onClick={() => onJoue(!joue)} aria-pressed={joue}>
+          {joue ? '❚❚ Pause' : '▶︎ Animer'}
+        </button>
+      )}
+    </div>
+  );
+}
 
 export interface Modele {
   id: string;
@@ -35,6 +83,8 @@ export default function ModelesAffiches({ modeles }: { modeles: Modele[] }) {
     return () => clearTimeout(t);
   }, [ajoute]);
   const [ouvert, setOuvert] = useState(false);
+  // Affiche animée en cours (id du modèle) : s'arrête dès qu'on change de modèle
+  const [joue, setJoue] = useState<string | null>(null);
   // Arrivée depuis une affiche toute faite (accueil : …/creer-mon-affiche?modele=<famille>) : fenêtre ouverte sur ce modèle
   useEffect(() => {
     const voulu = new URLSearchParams(location.search).get('modele');
@@ -90,6 +140,7 @@ export default function ModelesAffiches({ modeles }: { modeles: Modele[] }) {
 
   const choisir = (v: string) => {
     setId(v);
+    setJoue(null);
     setAjoute(false);
   };
   const changerKind = (k: Modele['kind']) => {
@@ -197,7 +248,15 @@ export default function ModelesAffiches({ modeles }: { modeles: Modele[] }) {
           <ul class="modeles__swipe" ref={swipe} onScroll={onSwipe} aria-label={kind === 'famille' ? 'Familles : fais glisser' : 'Copains : fais glisser'}>
             {cases.map((m, i) => (
               <li key={`${m.id}-${i}`} aria-hidden={boucle && (i === 0 || i === cases.length - 1) ? 'true' : undefined}>
-                {ouvert && <img src={m.preview} alt={`Affiche toute faite : ${m.kind === 'famille' ? `famille ${m.name}` : `${m.name} dans toutes ses familles`}`} width={1400} height={990} loading="lazy" decoding="async" />}
+                {ouvert && (
+                  <Affiche
+                    m={m}
+                    base={base}
+                    lazy
+                    joue={joue === m.id && i === idx + decal}
+                    onJoue={(v) => setJoue(v ? m.id : null)}
+                  />
+                )}
                 <span>{m.kind === 'famille' ? `Famille ${m.name}` : m.name}</span>
               </li>
             ))}
@@ -207,7 +266,7 @@ export default function ModelesAffiches({ modeles }: { modeles: Modele[] }) {
           </p>
         </div>
         <figure class="modeles__preview">
-          {ouvert && <img src={modele.preview} alt={`Affiche toute faite : ${modele.kind === 'famille' ? `famille ${modele.name}` : `${modele.name} dans toutes ses familles`}`} width={1400} height={990} decoding="async" />}
+          {ouvert && <Affiche m={modele} base={base} joue={joue === modele.id} onJoue={(v) => setJoue(v ? modele.id : null)} />}
         </figure>
       </div>
     </section>

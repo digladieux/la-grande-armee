@@ -227,6 +227,18 @@ if __name__ == "__main__":
                          for m in PLACEMENTS[f"copain-{slug}"]],
                 **accessoires(f"copain-{slug}"),
             )
+            # Tenues ajoutées depuis sa retouche : ajoutées avec la place de la disposition automatique (à retoucher)
+            poses = {m["src"].replace("-scene.png", "-cutout.png") for m in PLACEMENTS[f"copain-{slug}"]}
+            tenues = {l["cutout"] for l in looks if l["cutout"] and l["cutout"].split("/")[2] == slug}
+            if tenues <= poses:
+                continue
+            manque = sorted(tenues - poses)
+            z = max([x["p"]["z"] for x in recettes[slug]["members"]] + [0]) + 1
+            for i, src in enumerate(manque):
+                # posées en petit, en haut, côte à côte : à déplacer dans le configurateur
+                recettes[slug]["members"].append(dict(
+                    name=prenom, family=FAMILLE_DE.get(looks_fam[src], looks_fam[src]), src=src,
+                    p=dict(x=round(100 * (i + 1) / (len(manque) + 1), 2), y=52.0, h=26.0, z=z + i)))
     else:
         sortie = ROOT / "sources/affiches/familles/recettes.json"
         recettes = json.loads(sortie.read_text()) if sortie.exists() else {}

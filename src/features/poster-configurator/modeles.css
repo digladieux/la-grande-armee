@@ -319,3 +319,52 @@
     margin-top: 28px;
   }
 }
+
+/* ═══ Affiche toute faite animée (bouton ▶︎ Animer) ═══ */
+.affiche-anim {
+  position: relative;
+  width: 100%;
+}
+.affiche-anim__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.modeles__preview .affiche-anim__scene img,
+.modeles__swipe .affiche-anim__scene img {
+  box-shadow: none;
+  border-radius: 0;
+  aspect-ratio: auto;
+  background: none;
+}
+.affiche-anim__fond {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.affiche-anim__perso {
+  position: absolute;
+  max-width: none;
+  filter: drop-shadow(0 3px 2px rgb(22 20 18 / 0.18));
+}
+.affiche-anim__btn {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 100;
+  padding: 7px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+.affiche-anim.is-joue .affiche-anim__btn {
+  background: color-mix(in srgb, var(--yellow) 55%, var(--paper));
+}
