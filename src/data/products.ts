@@ -49,7 +49,6 @@ export const teaserProducts: Product[] = [
   {
     slug: 'gifs',
     name: 'GIF à télécharger',
-    tag: 'Nouveau',
     price: 'Gratuit',
     color: 'coral',
     image: 'images/boutique/gifs-vignette.gif',
