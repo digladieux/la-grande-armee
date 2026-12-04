@@ -40,9 +40,14 @@ export default function PosterTitle({ title, base, maxChars }: Props) {
       </strong>
     );
   }
+  // Titre long : au-delà de 3 lignes, les lignes s'allongent et le titre rapetisse d'autant (3 lignes au plus)
+  let max = maxChars;
+  let ls = lignes(text.toUpperCase(), max);
+  while (ls.length > 3 && max < maxChars * 2) ls = lignes(text.toUpperCase(), ++max);
+  const zoom = maxChars / max;
   return (
-    <strong class="poster-title" aria-label={text}>
-      {lignes(text.toUpperCase(), maxChars).map((line, li) => {
+    <strong class="poster-title" aria-label={text} style={zoom < 1 ? { zoom } : undefined}>
+      {ls.map((line, li) => {
         const chars = [...line];
         return (
           <span class="poster-title__line" key={li} aria-hidden="true">

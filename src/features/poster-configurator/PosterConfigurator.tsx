@@ -750,7 +750,7 @@ export default function PosterConfigurator({ roster }: Props) {
                 <span class="pc__label">Titre</span>
                 <input
                   type="text"
-                  maxLength={28}
+                  maxLength={45}
                   value={state.title}
                   onInput={(e) => update({ title: (e.target as HTMLInputElement).value })}
                 />
@@ -768,7 +768,7 @@ export default function PosterConfigurator({ roster }: Props) {
                   <span class="pc__label">Sous-titre</span>
                   <input
                     type="text"
-                    maxLength={48}
+                    maxLength={60}
                     placeholder="Ex. : Promo 2020, Les copains d'abord…"
                     value={state.subtitle}
                     onInput={(e) => update({ subtitle: (e.target as HTMLInputElement).value })}
