@@ -6,10 +6,9 @@ import { characters } from '@/data/characters';
 import { families, type FamilyId } from '@/data/families';
 import liste from '@/data/gifs.json';
 
-/** Banque de GIF à télécharger : les cartes animées (GIF faits par scripts/gifs.py, aperçu en vidéo, plus léger). */
+/** Banque de GIF à télécharger : les cartes animées (GIF faits par scripts/gifs.py ; aperçu en petit WebP animé : léger, sans bouton lecture). */
 const gifs = liste.map(({ perso, famille }) => {
   const c = characters.find((x) => x.slug === perso)!;
-  const look = c.looks?.find((l) => l.family === famille);
   const fam = families[famille as FamilyId];
   return {
     id: `${perso}-${famille}`,
@@ -17,14 +16,13 @@ const gifs = liste.map(({ perso, famille }) => {
     famille: fam.name,
     bg: fam.bg,
     gif: url(`/images/gifs/${perso}-${famille}.gif`),
-    video: look?.video ? url(`/${look.video}`) : undefined,
+    apercu: url(`/images/gifs/apercu/${perso}-${famille}.webp`),
   };
 });
 ---
 
 <PageShell
   title="GIF à télécharger"
-  eyebrow="Gratuit"
   intro="Les copains animés, à envoyer sur Messenger, WhatsApp ou ailleurs. Copie, colle, c'est envoyé !"
   accent="coral"
   description="Les cartes animées de La Grande Armée en GIF, à télécharger gratuitement."
@@ -33,11 +31,7 @@ const gifs = liste.map(({ perso, famille }) => {
     {gifs.map((g) => (
       <li class="gif" style={`--bg: ${g.bg}`}>
         <a class="gif__media" href={g.gif} target="_blank" rel="noopener" aria-label={`Ouvrir le GIF de ${g.nom} (${g.famille})`}>
-          {g.video ? (
-            <video src={g.video} autoplay muted loop playsinline preload="metadata" width="600" height="905"></video>
-          ) : (
-            <img src={g.gif} alt="" width="600" height="905" loading="lazy" decoding="async" />
-          )}
+          <img src={g.apercu} alt={`${g.nom} (${g.famille}) animé`} width="240" height="362" loading="lazy" decoding="async" />
         </a>
         <p class="gif__nom">{g.nom} <span>{g.famille}</span></p>
         <div class="gif__actions">
@@ -101,7 +95,6 @@ const gifs = liste.map(({ perso, famille }) => {
     box-shadow: 2px 2px 0 var(--ink);
     background: var(--bg);
   }
-  .gif__media video,
   .gif__media img {
     display: block;
     width: 100%;
