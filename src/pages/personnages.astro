@@ -9,7 +9,7 @@ import { pickCovers } from '@/lib/covers';
 const covers = pickCovers(characters);
 ---
 
-<PageShell title="Personnages" eyebrow="La bande" intro="Tous les membres de La Grande Armée, famille par famille." accent="green">
+<PageShell title="Personnages" eyebrow="La bande" intro="Tous les membres de La Grande Armée, copain après copain." accent="green">
   <ul class="grid" data-melanger data-tirage>
     {characters.map((c) => (
       <li id={c.slug}>
