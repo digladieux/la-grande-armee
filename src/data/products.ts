@@ -7,6 +7,8 @@ export interface Product {
   /** Plusieurs visuels : un tiré au hasard à chaque visite (le premier sert sans JavaScript). */
   images?: string[];
   tag?: string;
+  /** Visuel entier dans son cadre (sans recadrage), ex. une carte animée. */
+  fit?: 'contain';
   /** Page du produit (par défaut : la boutique). */
   href?: string;
   /** Page Boutique (catalogue) : présentation, ce qui est proposé, bouton. */
@@ -43,12 +45,18 @@ export const teaserProducts: Product[] = [
     cta: { label: "Voir l'affiche", href: '/boutique/affiche-la-bande' },
   },
   {
-    slug: 'goodies',
-    name: 'Goodies & autocollants',
-    tag: 'Bientôt',
+    slug: 'gifs',
+    name: 'GIF à télécharger',
+    tag: 'Nouveau',
+    price: 'Gratuit',
     color: 'coral',
-    description: 'Des autocollants et quelques petites surprises à l\'effigie de la bande, pour coller la Grande Armée partout.',
-    details: ['En préparation', 'Les têtes des copains en autocollants'],
+    image: 'images/boutique/gifs-vignette.gif',
+    fit: 'contain',
+    href: '/boutique/gifs',
+    description:
+      'Les copains animés, en GIF à télécharger : à envoyer sur Messenger, WhatsApp ou ailleurs.',
+    details: ['Les copains animés du jeu', 'Gratuits, à télécharger sur ton téléphone', 'Un copier-coller et c\'est envoyé, tout animé'],
+    cta: { label: 'Voir les GIF', href: '/boutique/gifs' },
   },
   {
     slug: 'jeu-7-familles',

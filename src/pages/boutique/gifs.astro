@@ -1,0 +1,171 @@
+---
+import PageShell from '@/layouts/PageShell.astro';
+import CTA from '@/components/ui/CTA.astro';
+import { url } from '@/lib/url';
+import { characters } from '@/data/characters';
+import { families, type FamilyId } from '@/data/families';
+import liste from '@/data/gifs.json';
+
+/** Banque de GIF à télécharger : les cartes animées (GIF faits par scripts/gifs.py, aperçu en vidéo, plus léger). */
+const gifs = liste.map(({ perso, famille }) => {
+  const c = characters.find((x) => x.slug === perso)!;
+  const look = c.looks?.find((l) => l.family === famille);
+  const fam = families[famille as FamilyId];
+  return {
+    id: `${perso}-${famille}`,
+    nom: c.name,
+    famille: fam.name,
+    bg: fam.bg,
+    gif: url(`/images/gifs/${perso}-${famille}.gif`),
+    video: look?.video ? url(`/${look.video}`) : undefined,
+  };
+});
+---
+
+<PageShell
+  title="GIF à télécharger"
+  eyebrow="Gratuit"
+  intro="Les copains animés, à envoyer sur Messenger, WhatsApp ou ailleurs. Copie, colle, c'est envoyé !"
+  accent="coral"
+  description="Les cartes animées de La Grande Armée en GIF, à télécharger gratuitement."
+>
+  <ul class="gifs">
+    {gifs.map((g) => (
+      <li class="gif" style={`--bg: ${g.bg}`}>
+        <a class="gif__media" href={g.gif} target="_blank" rel="noopener" aria-label={`Ouvrir le GIF de ${g.nom} (${g.famille})`}>
+          {g.video ? (
+            <video src={g.video} autoplay muted loop playsinline preload="metadata" width="600" height="905"></video>
+          ) : (
+            <img src={g.gif} alt="" width="600" height="905" loading="lazy" decoding="async" />
+          )}
+        </a>
+        <p class="gif__nom">{g.nom} <span>· {g.famille}</span></p>
+        <div class="gif__actions">
+          <a class="gif__btn" href={g.gif} target="_blank" rel="noopener">Ouvrir le GIF</a>
+          <a class="gif__btn gif__btn--sec" href={g.gif} download={`${g.id}.gif`}>Télécharger</a>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <section class="mode">
+    <h2 class="mode__titre hand">Mode d'emploi</h2>
+    <div class="mode__cols">
+      <div>
+        <h3>1. Copier le GIF</h3>
+        <p>Touche « Ouvrir le GIF », puis appuie longtemps sur le GIF et choisis « Copier ».</p>
+      </div>
+      <div>
+        <h3>2. Le coller dans la conversation</h3>
+        <p>
+          Dans Messenger (ou WhatsApp), appuie longtemps dans la zone où tu écris ton message, choisis « Coller », puis
+          envoie : le GIF arrive animé.
+        </p>
+      </div>
+      <div>
+        <h3>Pour le garder</h3>
+        <p>
+          Sur iPhone : appui long sur le GIF puis « Ajouter à Photos ». Sur Android ou ordinateur : bouton « Télécharger ».
+          Pour l'envoyer plus tard, rouvre-le et refais copier-coller.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="gifs__ctas">
+    <CTA href="/personnages">Voir tous les copains</CTA>
+    <CTA href="/boutique" variant="secondary" arrow={false}>Retour à la boutique</CTA>
+  </div>
+</PageShell>
+
+<style>
+  .gifs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gif {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+  }
+  .gif__media {
+    display: block;
+    width: 100%;
+    border: var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--bg);
+  }
+  .gif__media video,
+  .gif__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .gif__nom {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .gif__nom span {
+    font-weight: 500;
+  }
+  .gif__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .gif__btn {
+    padding: 8px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--coral);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .gif__btn--sec {
+    background: var(--paper);
+  }
+  .gif__btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .mode {
+    margin-top: clamp(32px, 6vw, 56px);
+    padding: clamp(18px, 3vw, 28px);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--coral) 25%, var(--paper));
+  }
+  .mode__titre {
+    margin: 0 0 12px;
+    font-size: 2rem;
+  }
+  .mode__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 20px;
+  }
+  .mode h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+  .mode p {
+    margin: 0 0 8px;
+    line-height: 1.5;
+  }
+  .gifs__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+</style>
