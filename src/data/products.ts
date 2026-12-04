@@ -49,7 +49,7 @@ export const teaserProducts: Product[] = [
   {
     slug: 'gifs',
     name: 'GIF à télécharger',
-    price: 'Gratuit',
+    price: '',
     color: 'coral',
     image: 'images/boutique/gifs-vignette.gif',
     homeImage: 'images/boutique/gifs-vignette-accueil.gif',
@@ -57,7 +57,7 @@ export const teaserProducts: Product[] = [
     href: '/boutique/gifs',
     description:
       'Les copains animés, en GIF à télécharger : à envoyer sur Messenger, WhatsApp ou ailleurs.',
-    details: ['Les copains animés du jeu', 'Gratuits, à télécharger sur ton téléphone', 'Un copier-coller et c\'est envoyé, tout animé'],
+    details: ['Les copains animés du jeu', 'À télécharger sur ton téléphone', 'Un copier-coller et c\'est envoyé, tout animé'],
     cta: { label: 'Voir les GIF', href: '/boutique/gifs' },
   },
   {

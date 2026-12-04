@@ -33,7 +33,7 @@ const gifs = liste.map(({ perso, famille }) => {
         <a class="gif__media" href={g.gif} target="_blank" rel="noopener" aria-label={`Ouvrir le GIF de ${g.nom} (${g.famille})`}>
           <img src={g.apercu} alt={`${g.nom} (${g.famille}) animé`} width="240" height="362" loading="lazy" decoding="async" />
         </a>
-        <p class="gif__nom">{g.nom} <span>{g.famille}</span></p>
+        <p class="gif__nom">{g.nom}</p>
         <div class="gif__actions">
           <a class="gif__btn" href={g.gif} download={`${g.id}.gif`}>Télécharger</a>
         </div>

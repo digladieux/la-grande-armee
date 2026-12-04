@@ -10,4 +10,11 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'ignore',
   integrations: [preact()],
+  vite: {
+    build: {
+      // Polices principales (latin) intégrées dans la feuille de style : le texte s'affiche tout de suite
+      // avec la bonne police à chaque page, sans clignotement le temps que le fichier de police arrive.
+      assetsInlineLimit: (fichier) => (/(anton-latin-400|dm-sans-latin-wght|kalam-latin-700)-normal\.woff2$/.test(fichier) ? true : undefined),
+    },
+  },
 });
