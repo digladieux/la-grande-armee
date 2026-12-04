@@ -9,6 +9,8 @@ export interface Product {
   tag?: string;
   /** Visuel entier dans son cadre (sans recadrage), ex. une carte animée. */
   fit?: 'contain';
+  /** Visuel différent dans la grille de l'accueil (sinon `image`). */
+  homeImage?: string;
   /** Page du produit (par défaut : la boutique). */
   href?: string;
   /** Page Boutique (catalogue) : présentation, ce qui est proposé, bouton. */
@@ -51,6 +53,7 @@ export const teaserProducts: Product[] = [
     price: 'Gratuit',
     color: 'coral',
     image: 'images/boutique/gifs-vignette.gif',
+    homeImage: 'images/boutique/gifs-vignette-accueil.gif',
     fit: 'contain',
     href: '/boutique/gifs',
     description:
