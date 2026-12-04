@@ -39,9 +39,9 @@ const gifs = liste.map(({ perso, famille }) => {
             <img src={g.gif} alt="" width="600" height="905" loading="lazy" decoding="async" />
           )}
         </a>
-        <p class="gif__nom">{g.nom} <span>· {g.famille}</span></p>
+        <p class="gif__nom">{g.nom} <span>{g.famille}</span></p>
         <div class="gif__actions">
-          <a class="gif__btn" href={g.gif} target="_blank" rel="noopener">Ouvrir le GIF</a>
+          <a class="gif__btn" href={g.gif} target="_blank" rel="noopener">Ouvrir</a>
           <a class="gif__btn gif__btn--sec" href={g.gif} download={`${g.id}.gif`}>Télécharger</a>
         </div>
       </li>
@@ -53,7 +53,7 @@ const gifs = liste.map(({ perso, famille }) => {
     <div class="mode__cols">
       <div>
         <h3>1. Copier le GIF</h3>
-        <p>Touche « Ouvrir le GIF », puis appuie longtemps sur le GIF et choisis « Copier ».</p>
+        <p>Touche « Ouvrir » sous le GIF, puis appuie longtemps sur le GIF et choisis « Copier ».</p>
       </div>
       <div>
         <h3>2. Le coller dans la conversation</h3>
@@ -81,24 +81,25 @@ const gifs = liste.map(({ perso, famille }) => {
 <style>
   .gifs {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 14px 10px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .gif {
     display: grid;
-    gap: 10px;
+    gap: 5px;
+    align-content: start;
     justify-items: center;
   }
   .gif__media {
     display: block;
     width: 100%;
     border: var(--border);
-    border-radius: 14px;
+    border-radius: 8px;
     overflow: hidden;
-    box-shadow: var(--shadow);
+    box-shadow: 2px 2px 0 var(--ink);
     background: var(--bg);
   }
   .gif__media video,
@@ -110,33 +111,36 @@ const gifs = liste.map(({ perso, famille }) => {
   .gif__nom {
     margin: 0;
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    text-align: center;
   }
   .gif__nom span {
+    display: block;
     font-weight: 500;
   }
   .gif__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
     justify-content: center;
   }
   .gif__btn {
-    padding: 8px 14px;
-    border: 2px solid var(--ink);
+    padding: 3px 8px;
+    font-size: 0.7rem;
+    border: 1.5px solid var(--ink);
     border-radius: 999px;
     background: var(--coral);
     color: var(--ink);
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 2px 2px 0 var(--ink);
+    box-shadow: 1px 1px 0 var(--ink);
   }
   .gif__btn--sec {
     background: var(--paper);
   }
   .gif__btn:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 var(--ink);
   }
   .mode {
     margin-top: clamp(32px, 6vw, 56px);
