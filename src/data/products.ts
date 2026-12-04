@@ -37,7 +37,7 @@ export const teaserProducts: Product[] = [
   },
   {
     slug: 'affiche-bande',
-    name: 'Affiche « La bande »',
+    name: 'Affiche « La bande »',
     color: 'green',
     image: 'images/boutique/affiche-la-bande-vignette.webp',
     href: '/boutique/affiche-la-bande',

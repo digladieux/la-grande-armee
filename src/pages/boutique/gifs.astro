@@ -41,8 +41,7 @@ const gifs = liste.map(({ perso, famille }) => {
         </a>
         <p class="gif__nom">{g.nom} <span>{g.famille}</span></p>
         <div class="gif__actions">
-          <a class="gif__btn" href={g.gif} target="_blank" rel="noopener">Ouvrir</a>
-          <a class="gif__btn gif__btn--sec" href={g.gif} download={`${g.id}.gif`}>Télécharger</a>
+          <a class="gif__btn" href={g.gif} download={`${g.id}.gif`}>Télécharger</a>
         </div>
       </li>
     ))}
@@ -53,7 +52,7 @@ const gifs = liste.map(({ perso, famille }) => {
     <div class="mode__cols">
       <div>
         <h3>1. Copier le GIF</h3>
-        <p>Touche « Ouvrir » sous le GIF, puis appuie longtemps sur le GIF et choisis « Copier ».</p>
+        <p>Touche le GIF pour l'ouvrir, puis appuie longtemps dessus et choisis « Copier ».</p>
       </div>
       <div>
         <h3>2. Le coller dans la conversation</h3>

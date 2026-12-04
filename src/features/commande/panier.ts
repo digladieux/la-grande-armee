@@ -12,7 +12,7 @@ export interface ArticlePanier {
   quantite: number;
 }
 
-// ── Grande affiche « La bande » (image toute faite, pas de recette) ──
+// ── Grande affiche « La bande » (image toute faite, pas de recette) ──
 export interface ArticleBande {
   id: string;
   ajouteLe: string;

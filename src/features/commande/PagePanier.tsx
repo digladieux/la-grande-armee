@@ -30,7 +30,7 @@ function Apercu({ item, largeur = 360, classe = 'cmd__apercu' }: { item: Article
   return <canvas ref={ref} class={classe} aria-label={`Aperçu : ${titreAffiche(item.recette)}`} />;
 }
 
-/** Grande affiche « La bande » : image toute faite. */
+/** Grande affiche « La bande » : image toute faite. */
 function ApercuBande({ item, classe = 'cmd__apercu' }: { item: ArticleBande; classe?: string }) {
   return (
     <img
@@ -234,7 +234,7 @@ export default function PagePanier() {
     const affiches = items.map((it) =>
       estBande(it)
         ? {
-            type: 'Grande affiche « La bande »',
+            type: 'Grande affiche « La bande »',
             titre: it.bande.titre ? 'Avec titre' : 'Sans titre',
             detail: 'Toute la Grande Armée',
             format: 'Taille fixe',
@@ -255,7 +255,7 @@ export default function PagePanier() {
     const lignes = items.map((it, n) => {
       if (estBande(it))
         return [
-          `Affiche ${n + 1} — Grande affiche « La bande » (${it.bande.titre ? 'avec' : 'sans'} titre)`,
+          `Affiche ${n + 1} — Grande affiche « La bande » (${it.bande.titre ? 'avec' : 'sans'} titre)`,
           `  Quantité : ${it.quantite}`,
           `  Fichier haute définition à imprimer : ${lienBandeHD(it)}`,
         ].join('\n');
