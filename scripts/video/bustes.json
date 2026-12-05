@@ -340,5 +340,140 @@
   "nom": "turquet-joystick-anim",
   "video": "public/images/personnages/turquet/joystick-anim.mp4",
   "sortie": "public/images/personnages/turquet/joystick-buste-anim.webp"
+ },
+ {
+  "nom": "dim-gloriole-anim",
+  "video": "public/images/personnages/dim/gloriole-anim.mp4",
+  "sortie": "public/images/personnages/dim/gloriole-buste-anim.webp"
+ },
+ {
+  "nom": "dauby-gloriole-anim",
+  "video": "public/images/personnages/dauby/gloriole-anim.mp4",
+  "sortie": "public/images/personnages/dauby/gloriole-buste-anim.webp"
+ },
+ {
+  "nom": "coco-gloriole-anim",
+  "video": "public/images/personnages/coco/gloriole-anim.mp4",
+  "sortie": "public/images/personnages/coco/gloriole-buste-anim.webp"
+ },
+ {
+  "nom": "nael-gloriole-anim",
+  "video": "public/images/personnages/nael/gloriole-anim.mp4",
+  "sortie": "public/images/personnages/nael/gloriole-buste-anim.webp"
+ },
+ {
+  "nom": "petit-gloriole-anim",
+  "video": "public/images/personnages/petit/gloriole-anim.mp4",
+  "sortie": "public/images/personnages/petit/gloriole-buste-anim.webp"
+ },
+ {
+  "nom": "fred-gloriole-anim",
+  "video": "public/images/personnages/fred/gloriole-anim.mp4",
+  "sortie": "public/images/personnages/fred/gloriole-buste-anim.webp"
+ },
+ {
+  "nom": "dim-france58-anim",
+  "video": "public/images/personnages/dim/france58-anim.mp4",
+  "sortie": "public/images/personnages/dim/france58-buste-anim.webp"
+ },
+ {
+  "nom": "guigui-france58-anim",
+  "video": "public/images/personnages/guigui/france58-anim.mp4",
+  "sortie": "public/images/personnages/guigui/france58-buste-anim.webp"
+ },
+ {
+  "nom": "dauby-france58-anim",
+  "video": "public/images/personnages/dauby/france58-anim.mp4",
+  "sortie": "public/images/personnages/dauby/france58-buste-anim.webp",
+  "visage": [
+   57.8,
+   44.1,
+   10.7
+  ]
+ },
+ {
+  "nom": "donne-france58-anim",
+  "video": "public/images/personnages/donne/france58-anim.mp4",
+  "sortie": "public/images/personnages/donne/france58-buste-anim.webp"
+ },
+ {
+  "nom": "merlot-france58-anim",
+  "video": "public/images/personnages/merlot/france58-anim.mp4",
+  "sortie": "public/images/personnages/merlot/france58-buste-anim.webp"
+ },
+ {
+  "nom": "nael-france58-anim",
+  "video": "public/images/personnages/nael/france58-anim.mp4",
+  "sortie": "public/images/personnages/nael/france58-buste-anim.webp"
+ },
+ {
+  "nom": "turquet-france58-anim",
+  "video": "public/images/personnages/turquet/france58-anim.mp4",
+  "sortie": "public/images/personnages/turquet/france58-buste-anim.webp"
+ },
+ {
+  "nom": "fred-france58-anim",
+  "video": "public/images/personnages/fred/france58-anim.mp4",
+  "sortie": "public/images/personnages/fred/france58-buste-anim.webp"
+ },
+ {
+  "nom": "guigui-beauf-anim",
+  "video": "public/images/personnages/guigui/beauf-anim.mp4",
+  "sortie": "public/images/personnages/guigui/beauf-buste-anim.webp",
+  "visage": [
+   69,
+   40,
+   9
+  ]
+ },
+ {
+  "nom": "lenoir-beauf-anim",
+  "video": "public/images/personnages/lenoir/beauf-anim.mp4",
+  "sortie": "public/images/personnages/lenoir/beauf-buste-anim.webp",
+  "visage": [
+   70,
+   39.5,
+   7
+  ]
+ },
+ {
+  "nom": "merlot-beauf-anim",
+  "video": "public/images/personnages/merlot/beauf-anim.mp4",
+  "sortie": "public/images/personnages/merlot/beauf-buste-anim.webp",
+  "visage": [
+   51.3,
+   59.3,
+   9.5
+  ]
+ },
+ {
+  "nom": "lenoir-ludick-anim",
+  "video": "public/images/personnages/lenoir/ludick-anim.mp4",
+  "sortie": "public/images/personnages/lenoir/ludick-buste-anim.webp",
+  "visage": [
+   40.5,
+   37,
+   10
+  ]
+ },
+ {
+  "nom": "donne-izikarate-anim",
+  "video": "public/images/personnages/donne/izikarate-anim.mp4",
+  "sortie": "public/images/personnages/donne/izikarate-buste-anim.webp"
+ },
+ {
+  "nom": "saby-bouffetout-anim",
+  "video": "public/images/personnages/saby/bouffetout-anim.mp4",
+  "sortie": "public/images/personnages/saby/bouffetout-buste-anim.webp"
+ },
+ {
+  "nom": "fred-branquignol-anim",
+  "video": "public/images/personnages/fred/branquignol-anim.mp4",
+  "sortie": "public/images/personnages/fred/branquignol-buste-anim.webp",
+  "visage": [
+   48.6,
+   44.2,
+   10
+  ]
  }
 ]

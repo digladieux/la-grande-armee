@@ -24,7 +24,11 @@ const href = (p: Product) => {
       <li>
         <Tag class:list={['product', { 'product--static': !href(product) }]} href={href(product)} style={`--c: var(--${product.color})`}>
           <div class:list={['product__media', { 'product__media--photo': product.image }]}>
-            {product.image ? (
+            {product.homeMosaic ? (
+              <div class="product__mosaic">
+                {product.homeMosaic.map((m) => <img src={url(`/${m}`)} alt="" width="240" height="362" loading="lazy" decoding="async" />)}
+              </div>
+            ) : product.image ? (
               <img data-tourne={product.images ? JSON.stringify(product.images.map((i) => url(`/${i}`))) : undefined} src={url(`/${product.homeImage ?? product.image}`)} alt="" width="1000" height="1000" class:list={[{ 'is-contain': product.fit === 'contain' }]} loading="lazy" decoding="async" />
             ) : (
               <div class="product__placeholder" aria-hidden="true">
@@ -100,6 +104,22 @@ const href = (p: Product) => {
     box-sizing: border-box;
     position: absolute;
     inset: 0;
+  }
+  /* Mosaïque de petits GIF (accueil) : 3 × 2 cartes animées sur fond blanc */
+  .product__mosaic {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: center;
+    gap: 4%;
+    padding: 5%;
+    background: #fff;
+  }
+  .product__mosaic img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
   }
   .product:hover .product__media--photo img {
     transform: scale(1.04);

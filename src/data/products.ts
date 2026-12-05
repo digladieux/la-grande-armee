@@ -11,6 +11,8 @@ export interface Product {
   fit?: 'contain';
   /** Visuel différent dans la grille de l'accueil (sinon `image`). */
   homeImage?: string;
+  /** Accueil : plusieurs petites images animées en mosaïque (3 × 2) à la place du visuel. */
+  homeMosaic?: string[];
   /** Page du produit (par défaut : la boutique). */
   href?: string;
   /** Page Boutique (catalogue) : présentation, ce qui est proposé, bouton. */
@@ -53,11 +55,13 @@ export const teaserProducts: Product[] = [
     color: 'coral',
     image: 'images/boutique/gifs-vignette.gif',
     homeImage: 'images/boutique/gifs-vignette-accueil.gif',
+    homeMosaic: ['turquet-joystick', 'dim-beauf', 'fred-france58', 'guigui-botefragile', 'lenoir-ludick', 'dauby-troubadour'].map(
+      (g) => `images/gifs/apercu/${g}.webp`,
+    ),
     fit: 'contain',
     href: '/boutique/gifs',
     description:
       'Les copains animés, en GIF à télécharger : à envoyer sur Messenger, WhatsApp ou ailleurs.',
-    details: ['Les copains animés du jeu', 'À télécharger sur ton téléphone', 'Un copier-coller et c\'est envoyé, tout animé'],
     cta: { label: 'Voir les GIF', href: '/boutique/gifs' },
   },
   {
