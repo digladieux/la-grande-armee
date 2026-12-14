@@ -1,5 +1,55 @@
 ---
 import PageShell from '@/layouts/PageShell.astro';
+import Legal from '@/components/ui/Legal.astro';
+import { url } from '@/lib/url';
 ---
 
-<PageShell title="Mentions légales" eyebrow="Informations légales" accent="orange" />
+<PageShell title="Mentions légales" eyebrow="Informations légales" accent="orange" description="Mentions légales du site La Grande Armée.">
+  <Legal maj="14 décembre 2026">
+    <h2>Éditrice du site</h2>
+    <p>
+      Le site <strong>La Grande Armée</strong> (lagrandearmee.elora-le-breton.com) est un site personnel, édité à titre
+      non professionnel par <strong>Elora Le Breton</strong>, particulière, qui en est aussi la directrice de la
+      publication.
+    </p>
+    <p>
+      Pour toute question, tu peux la contacter directement, ou passer par le petit message du formulaire de commande
+      (page <a href={url('/panier')}>Panier</a>).
+    </p>
+
+    <h2>Hébergement</h2>
+    <p>
+      Le site est hébergé par <strong>GitHub, Inc.</strong> (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San
+      Francisco, CA 94107, États-Unis — <a href="https://github.com" rel="noopener">github.com</a>.
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+      Tous les dessins, personnages, cartes, affiches, animations, GIF et textes du site sont des créations originales
+      d'Elora Le Breton. Ils sont protégés par le droit d'auteur.
+    </p>
+    <p>
+      Tu peux librement télécharger et partager les GIF et les affiches que tu crées, pour un usage personnel et non
+      commercial. Toute autre reproduction, modification ou utilisation commerciale demande l'accord préalable
+      d'Elora.
+    </p>
+
+    <h2>Les personnages</h2>
+    <p>
+      Les personnages sont des caricatures affectueuses de copains de la bande, dessinées avec leur accord et pour
+      rire. Si tu te reconnais et que quelque chose ne te plaît pas, préviens Elora : elle le modifiera ou le retirera.
+    </p>
+
+    <h2>Responsabilité</h2>
+    <p>
+      Le site est proposé tel quel, pour le plaisir. Elora fait de son mieux pour qu'il fonctionne bien et que les
+      informations soient exactes, mais ne peut pas garantir l'absence de bugs ou d'interruptions.
+    </p>
+
+    <h2>Données personnelles</h2>
+    <p>
+      Pour savoir quelles informations sont utilisées et pourquoi, consulte la page{" "}
+      <a href={url('/confidentialite')}>Confidentialité</a>.
+    </p>
+  </Legal>
+</PageShell>

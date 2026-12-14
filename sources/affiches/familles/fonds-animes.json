@@ -1,0 +1,216 @@
+{
+ "gaulois": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#8FC178",
+  "subtitle": "Famille Gaulois",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": []
+ },
+ "izi-karate": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#F6EBA8",
+  "subtitle": "Famille Izi Karaté",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": []
+ },
+ "bouffetout": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#FFBA75",
+  "subtitle": "Famille Bouffetout",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": []
+ },
+ "gochofacho": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#F6E894",
+  "subtitle": "Famille Gaucho Facho",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": [
+   {
+    "name": "Petit",
+    "family": "Gaucho Facho",
+    "src": "images/personnages/petit/gochofacho-cutout.png",
+    "p": {
+     "x": 57.52,
+     "y": 85.9,
+     "h": 43.2,
+     "z": 12
+    }
+   },
+   {
+    "name": "Laurent",
+    "family": "Gaucho Facho",
+    "src": "images/personnages/laurent/gochofacho-cutout.png",
+    "p": {
+     "x": 93.62,
+     "y": 86.99,
+     "h": 35.62,
+     "z": 15
+    }
+   }
+  ]
+ },
+ "mignon": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#89B9E0",
+  "subtitle": "Famille Minion",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": [
+   {
+    "name": "Dim",
+    "family": "Minion",
+    "src": "images/personnages/dim/mignon-cutout.png",
+    "p": {
+     "x": 41.22,
+     "y": 57.34,
+     "h": 13.85,
+     "z": 20
+    }
+   },
+   {
+    "name": "Guigui",
+    "family": "Minion",
+    "src": "images/personnages/guigui/mignon-cutout.png",
+    "p": {
+     "x": 79.94,
+     "y": 93.38,
+     "h": 70.03,
+     "z": 10
+    }
+   },
+   {
+    "name": "Merlot",
+    "family": "Minion",
+    "src": "images/personnages/merlot/mignon-cutout.png",
+    "p": {
+     "x": 49.57,
+     "y": 59.57,
+     "h": 27.14,
+     "z": 19
+    }
+   }
+  ],
+  "accessories": [
+   {
+    "name": "Tracteur",
+    "family": "",
+    "src": "images/accessoires/tracteur.png",
+    "p": {
+     "x": 35.32,
+     "y": 92.32,
+     "h": 44.57,
+     "z": 9
+    }
+   }
+  ]
+ },
+ "beauf": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#EDB6CF",
+  "subtitle": "Famille Beauf",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": []
+ },
+ "troubadour": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#5B66AB",
+  "subtitle": "Famille Troubadour",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": []
+ },
+ "gloriole": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#C6A2AE",
+  "subtitle": "Famille GloryOwl",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": [
+   {
+    "name": "Fred",
+    "family": "GloryOwl",
+    "src": "images/personnages/fred/gloriole-scene-objets.png",
+    "p": {
+     "x": 44.31,
+     "y": 88.5,
+     "h": 45.24,
+     "z": 8
+    }
+   },
+   {
+    "name": "Nael",
+    "family": "GloryOwl",
+    "src": "images/personnages/nael/gloriole-scene-objets.png",
+    "p": {
+     "x": 10.37,
+     "y": 84.55,
+     "h": 39.83,
+     "z": 6
+    }
+   }
+  ],
+  "accessories": [
+   {
+    "name": "Enceinte",
+    "family": "",
+    "src": "images/accessoires/enceinte.png",
+    "p": {
+     "x": 95.02,
+     "y": 83.51,
+     "h": 42.15,
+     "z": 5
+    }
+   }
+  ]
+ },
+ "france58": {
+  "v": 1,
+  "orientation": "paysage",
+  "frame": "sans",
+  "background": "creme",
+  "couleur": "#D6E764",
+  "subtitle": "Famille France58",
+  "title": "La Grande Armée",
+  "showSubtitle": true,
+  "showBrand": false,
+  "members": []
+ }
+}

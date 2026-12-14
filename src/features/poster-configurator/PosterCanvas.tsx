@@ -23,6 +23,20 @@ interface Props {
 /** Largeur relative de l'affiche selon le format, pour rendre la différence de taille visible. */
 const SCALE = { A5: 0.7, A4: 0.84, A3: 1 } as const;
 
+/**
+ * Un copain (ou un accessoire) n'apparaît sur l'affiche qu'une fois son image prête : sinon, sur téléphone,
+ * il s'affiche d'abord décalé à droite (largeur encore inconnue) puis se recentre.
+ */
+const imagePrete = (img: HTMLImageElement | null) => {
+  if (!img || !img.complete || !img.naturalWidth) return;
+  const bouton = img.parentElement;
+  if (!bouton) return;
+  // Largeur du calque fixée par les proportions de l'image (et non mesurée sur l'image) : sinon Safari garde
+  // l'ancienne largeur quand la taille change (copain qui part trop à gauche quand un autre arrive).
+  bouton.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+  if (!bouton.dataset.pret) requestAnimationFrame(() => (bouton.dataset.pret = '1'));
+};
+
 export default function PosterCanvas({ state, characters, accessories, placements, selected, onSelect, onMove }: Props) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ slug: string; x0: number; y0: number; start: Placement; moved: boolean } | null>(null);
@@ -130,6 +144,8 @@ export default function PosterCanvas({ state, characters, accessories, placement
                   src={src ?? l.cutout ?? l.image}
                   alt=""
                   draggable={false}
+                  ref={imagePrete}
+                  onLoad={(e) => imagePrete(e.currentTarget)}
                 />
               </button>
             );
@@ -159,6 +175,8 @@ export default function PosterCanvas({ state, characters, accessories, placement
                   src={src}
                   alt=""
                   draggable={false}
+                  ref={imagePrete}
+                  onLoad={(e) => imagePrete(e.currentTarget)}
                 />
               </button>
             );

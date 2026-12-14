@@ -3,6 +3,8 @@ export interface Product {
   slug: string;
   name: string;
   price?: string;
+  /** Petite remarque sous le prix (page Boutique). */
+  priceNote?: string;
   image?: string;
   /** Plusieurs visuels : un tiré au hasard à chaque visite (le premier sert sans JavaScript). */
   images?: string[];
@@ -11,7 +13,7 @@ export interface Product {
   fit?: 'contain';
   /** Visuel différent dans la grille de l'accueil (sinon `image`). */
   homeImage?: string;
-  /** Accueil : plusieurs petites images animées en mosaïque (3 × 2) à la place du visuel. */
+  /** Accueil et boutique : plusieurs petites images animées en mosaïque (3 × 2) à la place du visuel. */
   homeMosaic?: string[];
   /** Page du produit (par défaut : la boutique). */
   href?: string;
@@ -25,6 +27,7 @@ export interface Product {
 export const teaserProducts: Product[] = [
   {
     slug: 'affiche-perso',
+    price: 'À partir de 5 €',
     name: 'Affiche personnalisée',
     tag: 'Sur mesure',
     color: 'yellow',
@@ -39,13 +42,15 @@ export const teaserProducts: Product[] = [
   },
   {
     slug: 'affiche-bande',
+    price: 'À partir de 40 €',
+    priceNote: "(Oui, elle n'est pas donnée : c'est une grande affiche, faite entièrement sur mesure !)",
     name: 'Affiche « La bande »',
     color: 'green',
     image: 'images/boutique/affiche-la-bande-vignette.webp',
     href: '/boutique/affiche-la-bande',
     description:
       'Toute la Grande Armée réunie sur une seule grande affiche : les copains dans toutes leurs tenues, empilés joyeusement sur les bandes pastel.',
-    details: ['Format panoramique', 'Tous les copains, toutes les familles', "Assez de détails pour s'y chercher longtemps"],
+    details: ['Format panoramique : 70 × 35 cm, taille unique', 'Tous les copains, toutes les familles', "Assez de détails pour s'y chercher longtemps"],
     cta: { label: "Voir l'affiche", href: '/boutique/affiche-la-bande' },
   },
   {
@@ -66,6 +71,7 @@ export const teaserProducts: Product[] = [
   },
   {
     slug: 'jeu-7-familles',
+    price: '',
     name: 'Le jeu des 7 familles',
     tag: 'Le jeu',
     color: 'purple',

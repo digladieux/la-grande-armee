@@ -1,5 +1,105 @@
 ---
 import PageShell from '@/layouts/PageShell.astro';
+import Legal from '@/components/ui/Legal.astro';
+import { url } from '@/lib/url';
 ---
 
-<PageShell title="Conditions générales de vente" eyebrow="Informations légales" accent="orange" />
+<PageShell
+  title="Conditions générales de vente"
+  eyebrow="Informations légales"
+  accent="orange"
+  description="Conditions générales de vente des affiches La Grande Armée."
+>
+  <Legal maj="14 décembre 2026">
+    <h2>1. Qui vend ?</h2>
+    <p>
+      Les affiches sont créées et vendues par <strong>Elora Le Breton</strong>, particulière, à titre occasionnel et
+      non professionnel (voir les <a href={url('/mentions-legales')}>mentions légales</a>). Passer une commande, c'est
+      accepter ces conditions.
+    </p>
+
+    <h2>2. Ce qui est proposé</h2>
+    <ul>
+      <li>
+        <strong>Les affiches personnalisées</strong>, que tu composes toi-même dans{" "}
+        <a href={url('/creer-mon-affiche')}>Créer mon affiche</a> (copains, décor, textes, format).
+      </li>
+      <li><strong>La bande</strong> : la grande affiche panoramique de 70 × 35 cm, faite sur mesure.</li>
+      <li><strong>Les GIF</strong>, qui sont gratuits et à télécharger directement : ils ne sont pas concernés par la vente.</li>
+    </ul>
+    <p>
+      Les couleurs à l'écran peuvent être un peu différentes de celles du papier imprimé : c'est normal et ça ne
+      compte pas comme un défaut.
+    </p>
+
+    <h2>3. Prix</h2>
+    <p>
+      Les prix sont indiqués en euros, sur la <a href={url('/boutique')}>boutique</a>. Ils dépendent du format et des
+      options choisies : le prix exact est confirmé par Elora avant l'impression. Il n'y a pas de frais de livraison
+      puisque les affiches sont remises en main propre.
+    </p>
+
+    <h2>4. Comment se passe une commande ?</h2>
+    <ul>
+      <li>Tu crées ton affiche, tu l'ajoutes au panier, puis tu envoies ta commande avec ton prénom et un moyen de te joindre.</li>
+      <li>Rien n'est payé en ligne : l'envoi du formulaire est une simple demande.</li>
+      <li>
+        Elora te recontacte pour confirmer l'affiche, le prix et la date de remise. La commande est définitive une
+        fois que vous êtes d'accord tous les deux.
+      </li>
+      <li>Elora peut refuser une commande, par exemple si un texte est blessant pour quelqu'un.</li>
+    </ul>
+
+    <h2>5. Paiement</h2>
+    <p>Le paiement se fait au moment où tu récupères ton affiche, au choix :</p>
+    <ul>
+      <li><strong>en espèces</strong>, en main propre ;</li>
+      <li><strong>par Wero ou par virement bancaire</strong>, de compte à compte.</li>
+    </ul>
+
+    <h2>6. Remise des affiches</h2>
+    <p>
+      Les affiches sont imprimées par lots (Elora regroupe les commandes de la bande), puis remises <strong>en main
+      propre</strong> à une date convenue ensemble. Les délais sont donnés à titre indicatif.
+    </p>
+
+    <h2>7. Changer d'avis</h2>
+    <p>
+      Tant que ton affiche n'est pas partie à l'impression, tu peux la modifier ou annuler ta commande gratuitement :
+      préviens simplement Elora.
+    </p>
+    <p>
+      Une fois imprimée, l'affiche ne peut plus être annulée ni reprise : elle est faite sur mesure, selon tes choix,
+      et ne peut être vendue à personne d'autre (c'est aussi pour ça que le droit de rétractation ne s'applique pas aux
+      créations personnalisées).
+    </p>
+
+    <h2>8. Un souci avec ton affiche ?</h2>
+    <p>
+      Si l'affiche est abîmée, mal imprimée ou ne correspond pas à ce qui était prévu, dis-le à Elora au moment de la
+      remise ou dans les jours qui suivent : elle la fera réimprimer, ou te remboursera.
+    </p>
+    <p>
+      Avant de commander, pense à vérifier ton affiche avec « Aperçu en grand » : les fautes de frappe dans tes textes ne
+      peuvent pas être corrigées après l'impression.
+    </p>
+
+    <h2>9. Droits sur les dessins</h2>
+    <p>
+      Acheter une affiche te donne le droit de l'afficher, de l'offrir et de la montrer, mais pas de reproduire les
+      dessins pour les vendre ou les utiliser commercialement.
+    </p>
+
+    <h2>10. Tes données</h2>
+    <p>
+      Les informations que tu donnes en commandant servent uniquement à traiter ta commande. Tout est expliqué dans la
+      page <a href={url('/confidentialite')}>Confidentialité</a>.
+    </p>
+
+    <h2>11. En cas de désaccord</h2>
+    <p>
+      Ces conditions sont soumises au droit français. En cas de désaccord, on cherche d'abord une solution à
+      l'amiable (entre copains, ça devrait s'arranger) ; à défaut, les tribunaux français sont compétents.
+    </p>
+  </Legal>
+</PageShell>

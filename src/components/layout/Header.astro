@@ -53,7 +53,8 @@ const current = Astro.url.pathname;
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     header.classList.toggle('is-open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+    // Page bloquée derrière le menu : sur <html> (c'est lui qui fait défiler la page)
+    document.documentElement.style.overflow = open ? 'hidden' : '';
   };
 
   burger?.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));

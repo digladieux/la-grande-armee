@@ -152,9 +152,9 @@ const bubbleLayer = (look: Look) => {
     const next = dialog.querySelector<HTMLButtonElement>('[data-next]')!;
     let index = 0;
 
-    // Vidéos : la carte d'origine s'affiche d'abord, l'animation démarre 1 s après
+    // Vidéos : la carte d'origine s'affiche d'abord, l’animation démarre 2 s après
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const VIDEO_DELAY = 1000;
+    const VIDEO_DELAY = 2000;
     let videoTimer = 0;
     // Masquage du dessin en style direct : iOS Safari ne l'appliquait pas toujours via le CSS
     const setDrawingHidden = (v: HTMLVideoElement, hidden: boolean) => {
@@ -339,6 +339,7 @@ const bubbleLayer = (look: Look) => {
   }
   .cdialog__slide {
     position: relative;
+    container-type: inline-size;
     /* La lueur de la carte déborde de l'illustration : elle reste dans sa diapositive */
     overflow: hidden;
     isolation: isolate;
@@ -352,8 +353,13 @@ const bubbleLayer = (look: Look) => {
   }
   .cdialog__art > img:not(.cdialog__bubble) {
     display: block;
-    width: auto;
-    height: min(50dvh, 480px);
+    /* Taille en pixels entiers (carte 708 × 1068) : la vidéo posée dessus tombe pile sur ses bords,
+       aucun liseré de la carte ne dépasse pendant le fondu */
+    /* hauteur limitée aussi par la largeur disponible (100cqi : largeur de la diapositive), sans déformer */
+    --h: min(50dvh, 480px, calc(100cqi * 1068 / 708));
+    width: round(down, calc(var(--h) * 708 / 1068), 1px);
+    height: round(down, var(--h), 1px);
+    max-width: none;
     object-fit: contain;
     transition: opacity 0.45s ease;
   }
@@ -364,7 +370,8 @@ const bubbleLayer = (look: Look) => {
     height: 100%;
     opacity: 0;
     transition: opacity 0.45s ease;
-    aspect-ratio: 708 / 1068;
+    /* Remplit exactement le cadre de la carte : pas de bandes sur les côtés (Safari les dessine en noir) */
+    object-fit: fill;
     /* Fond déjà blanc dans le fichier (scripts/video/blanchir.swift) : pas de filtre CSS, ignoré par Safari sur une <video> */
   }
   /* Illustration + calque de la bulle d'origine, superposés au pixel près */
@@ -505,7 +512,7 @@ const bubbleLayer = (look: Look) => {
       right: 6px;
     }
     .cdialog__art > img:not(.cdialog__bubble) {
-      height: min(50dvh, 460px);
+      --h: min(50dvh, 460px, calc(100cqi * 1068 / 708));
     }
     .cdialog__thumb {
       width: 56px;

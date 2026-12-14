@@ -40,21 +40,27 @@ const accessoryById = new Map(ACCESSORIES.map((a) => [a.id, a]));
 export default function PosterConfigurator({ roster }: Props) {
   const playable = roster.filter((r) => r.looks.length);
   const [step, setStep] = useState<StepId>('bande');
-  // Parcours guidé : on avance étape par étape ; une étape n'est accessible qu'une fois les précédentes vues
+  // Parcours guidé : « Étape suivante » avance dans l'ordre, mais dès qu'un copain est sur l'affiche,
+  // on peut aussi toucher directement les onglets Style, Accessoires… (plus intuitif)
   const [reached, setReached] = useState(0);
   const stepIndex = STEPS.findIndex((s) => s.id === step);
   const goToStep = (i: number) => {
-    if (i > reached) return;
+    if (i > 0 && !state.selection.length) return;
+    setReached((r) => Math.max(r, i));
     setStep(STEPS[i].id);
+    voirPanneau();
   };
+  // Changement d'étape : le panneau des réglages revient à l'écran (sur téléphone, il est sous l'affiche)
+  const voirPanneau = () =>
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => document.querySelector('.pc__panel')?.scrollIntoView({ block: 'start', behavior: 'smooth' })),
+    );
   const nextStep = () => {
     const i = Math.min(STEPS.length - 1, stepIndex + 1);
     setReached((r) => Math.max(r, i));
     setStep(STEPS[i].id);
     // Après l'affichage de la nouvelle étape (sinon on vise l'ancienne hauteur du panneau)
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => document.querySelector('.pc__panel')?.scrollIntoView({ block: 'start', behavior: 'smooth' })),
-    );
+    voirPanneau();
   };
   const allSeen = reached >= STEPS.length - 1;
   const [active, setActive] = useState<string | undefined>(playable[0]?.slug);
@@ -202,6 +208,44 @@ export default function PosterConfigurator({ roster }: Props) {
   }, [sauve, ajoute]);
   const [big, setBig] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  // Fiche du copain choisi : sur téléphone elle est au-dessus de la grille, hors de l'écran ;
+  // on la fait remonter à l'écran quand on touche un copain (sinon on croit qu'il ne se passe rien).
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  // Après « Ajouter à l'affiche » : sur téléphone, on remonte voir l'affiche (le copain vient d'y arriver).
+  const wallRef = useRef<HTMLDivElement>(null);
+  const voirAffiche = (delai = 80) =>
+    setTimeout(() => {
+      const el = wallRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > innerHeight) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, delai);
+  // Texte : quand on valide (« OK » du clavier), on remonte voir le titre sur l'affiche.
+  // Pas si le clavier se ferme parce qu'on touche autre chose (case « sous-titre »…).
+  const dernierToucher = useRef({ t: 0, cible: null as EventTarget | null });
+  useEffect(() => {
+    const noter = (e: PointerEvent) => (dernierToucher.current = { t: Date.now(), cible: e.target });
+    document.addEventListener('pointerdown', noter, true);
+    return () => document.removeEventListener('pointerdown', noter, true);
+  }, []);
+  const texteValide = {
+    enterKeyHint: 'done' as const,
+    onKeyDown: (e: KeyboardEvent) => e.key === 'Enter' && (e.target as HTMLInputElement).blur(),
+    onBlur: (e: FocusEvent) => {
+      const { t, cible } = dernierToucher.current;
+      if (cible !== e.target && Date.now() - t < 400) return;
+      voirAffiche(350);
+    },
+  };
+  const choisir = (slug: string) => {
+    setActive(slug);
+    requestAnimationFrame(() => {
+      const el = showcaseRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > innerHeight) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
   const openBig = () => setBig(true);
   const closeBig = () => setBig(false);
   useEffect(() => {
@@ -454,6 +498,11 @@ export default function PosterConfigurator({ roster }: Props) {
           <strong class="pc__editbar-name">
             {selected!.startsWith(ACC) ? accessoryById.get(selected!.slice(ACC.length))?.label : bySlug.get(slugOf(selected!))?.name}
           </strong>
+          {!dansApercu && (
+            <p class="pc__editbar-aide">
+              Personnalise-le ↓ <span>Fais-le glisser sur l’affiche ; pour la taille, utilise − et +.</span>
+            </p>
+          )}
           <div class="pc__editbar-tools">
             <button type="button" onClick={() => resize(1 / 1.12)} aria-label="Réduire" title="Réduire">−</button>
             <button type="button" onClick={() => resize(1.12)} aria-label="Agrandir" title="Agrandir" disabled={sel.h >= hMax(selected!) - 0.1}>+</button>
@@ -477,15 +526,21 @@ export default function PosterConfigurator({ roster }: Props) {
       ) : (
         <p class="pc__editbar-hint">
           {state.selection.length || Object.keys(state.accessories).length
-            ? 'Touche un copain ou un accessoire de l’affiche pour le sélectionner, puis fais-le glisser, agrandis-le ou passe-le devant.'
+            ? 'Touche un copain ou un accessoire sur l’affiche pour le personnaliser.'
             : ''}
         </p>
       )}
       {dansApercu ? (
-        // Aperçu en grand : en bas à droite, on valide et on referme
-        <button type="button" class="pc__editbar-ok" onClick={closeBig}>
-          ✓ OK
-        </button>
+        // Aperçu en grand : « Terminé » désélectionne (l'affiche reprend toute la place) ; « OK » referme
+        sel ? (
+          <button type="button" class="pc__editbar-ok" onClick={() => setSelected(undefined)}>
+            ✓ Terminé
+          </button>
+        ) : (
+          <button type="button" class="pc__editbar-ok" onClick={closeBig}>
+            ✓ OK
+          </button>
+        )
       ) : (state.layout || Object.keys(state.accessories).length > 0) && (
         <button
           type="button"
@@ -527,7 +582,7 @@ export default function PosterConfigurator({ roster }: Props) {
       )}
       {/* ── Aperçu ── */}
       <div class="pc__preview">
-        <div class="pc__wall">
+        <div class="pc__wall" ref={wallRef}>
           {renderCanvas()}
           <button type="button" class="pc__zoom" onClick={openBig}>
             ⤢ Aperçu en grand
@@ -549,8 +604,8 @@ export default function PosterConfigurator({ roster }: Props) {
                 aria-selected={step === s.id}
                 class={`pc__step ${i < reached && step !== s.id ? 'is-done' : ''}`}
                 onClick={() => goToStep(i)}
-                disabled={i > reached}
-                title={i > reached ? 'Termine d’abord les étapes précédentes' : undefined}
+                disabled={i > 0 && !state.selection.length}
+                title={i > 0 && !state.selection.length ? 'Ajoute d’abord un copain à l’affiche' : undefined}
               >
                 <span class="pc__step-num">{i < reached && step !== s.id ? '✓' : i + 1}</span>
                 {s.label}
@@ -563,7 +618,7 @@ export default function PosterConfigurator({ roster }: Props) {
           {step === 'bande' && (
             <section>
               {current && (
-                <div class="pc__showcase" style={{ '--c': current.looks[currentLook].familyBg }}>
+                <div class="pc__showcase" ref={showcaseRef} style={{ '--c': current.looks[currentLook].familyBg }}>
                   {current.looks[currentLook].scene && decorOf(current.slug, currentLook) ? (
                     <div key={`${current.slug}-${currentLook}-decor`} class="pc__hero">
                       <img class="pc__hero-img pc__hero-img--scene anim-rebond" src={current.looks[currentLook].scene!.src} alt={`${current.name}, famille ${current.looks[currentLook].familyName}, avec le décor de sa carte`} />
@@ -612,16 +667,16 @@ export default function PosterConfigurator({ roster }: Props) {
                     ) : instances(current.slug).length ? (
                       <div class="pc__toggles">
                         {instances(current.slug).length === 1 && (
-                          <button type="button" class="pc__toggle is-on" onClick={() => replaceLook(current.slug)}>
+                          <button type="button" class="pc__toggle is-on" onClick={() => { replaceLook(current.slug); voirAffiche(); }}>
                             Remplacer sa tenue
                           </button>
                         )}
-                        <button type="button" class="pc__toggle" onClick={() => addLook(current.slug, currentLook)} disabled={full}>
+                        <button type="button" class="pc__toggle" onClick={() => { addLook(current.slug, currentLook); voirAffiche(); }} disabled={full}>
                           + Ajouter aussi
                         </button>
                       </div>
                     ) : (
-                      <button type="button" class="pc__toggle" onClick={() => togglePoster(current.slug)} disabled={full}>
+                      <button type="button" class="pc__toggle" onClick={() => { togglePoster(current.slug); voirAffiche(); }} disabled={full}>
                         + Ajouter à l’affiche
                       </button>
                     )}
@@ -635,6 +690,9 @@ export default function PosterConfigurator({ roster }: Props) {
                   {state.selection.length}/{max}
                 </span>
               </div>
+              <p class="pc__aide">
+                Touche un copain pour le voir, puis « + Ajouter à l’affiche ». Pour l’enlever, touche-le à nouveau puis « retirer ».
+              </p>
               <ul class="pc__roster">
                 {roster.map((r) => {
                   const idx = onPoster(r.slug);
@@ -654,7 +712,7 @@ export default function PosterConfigurator({ roster }: Props) {
                         type="button"
                         class={`pc__tile ${active === r.slug ? 'is-active' : ''}`}
                         style={{ '--c': look.familyBg }}
-                        onClick={() => setActive(r.slug)}
+                        onClick={() => choisir(r.slug)}
                         onDblClick={() => togglePoster(r.slug)}
                         aria-pressed={active === r.slug}
                         aria-label={r.name}
@@ -693,7 +751,7 @@ export default function PosterConfigurator({ roster }: Props) {
                       type="button"
                       class={`pc__swatch pc__swatch--${b.id}`}
                       aria-pressed={state.background === b.id}
-                      onClick={() => update({ background: b.id, couleur: undefined })}
+                      onClick={() => { update({ background: b.id, couleur: undefined }); voirAffiche(); }}
                     >
                       <span class="pc__swatch-color" />
                       {b.label}
@@ -731,7 +789,7 @@ export default function PosterConfigurator({ roster }: Props) {
                         type="button"
                         class={`pc__accessory ${on ? 'is-on' : ''}`}
                         aria-pressed={on}
-                        onClick={() => toggleAccessory(a.id)}
+                        onClick={() => { toggleAccessory(a.id); if (!on) voirAffiche(); }}
                       >
                         <img src={base + a.src} alt="" draggable={false} />
                         <span>{a.label}</span>
@@ -751,6 +809,7 @@ export default function PosterConfigurator({ roster }: Props) {
                 <input
                   type="text"
                   maxLength={45}
+                  {...texteValide}
                   value={state.title}
                   onInput={(e) => update({ title: (e.target as HTMLInputElement).value })}
                 />
@@ -769,6 +828,7 @@ export default function PosterConfigurator({ roster }: Props) {
                   <input
                     type="text"
                     maxLength={60}
+                    {...texteValide}
                     placeholder="Ex. : Promo 2020, Les copains d'abord…"
                     value={state.subtitle}
                     onInput={(e) => update({ subtitle: (e.target as HTMLInputElement).value })}
@@ -796,7 +856,7 @@ export default function PosterConfigurator({ roster }: Props) {
                     type="button"
                     class={`pc__chip pc__chip--orient-${o.id}`}
                     aria-pressed={state.orientation === o.id}
-                    onClick={() => setOrientation(o.id)}
+                    onClick={() => { setOrientation(o.id); voirAffiche(); }}
                   >
                     <span class="pc__orient-icon" />
                     <strong>{o.label}</strong>
@@ -830,7 +890,7 @@ export default function PosterConfigurator({ roster }: Props) {
               </p>
               <div class="pc__chips">
                 {FRAMES.map((f) => (
-                  <button key={f.id} type="button" class={`pc__chip pc__chip--frame-${f.id}`} aria-pressed={state.frame === f.id} onClick={() => update({ frame: f.id })}>
+                  <button key={f.id} type="button" class={`pc__chip pc__chip--frame-${f.id}`} aria-pressed={state.frame === f.id} onClick={() => { update({ frame: f.id }); voirAffiche(); }}>
                     <span class="pc__frame-dot" />
                     <strong>{f.label}</strong>
                   </button>
@@ -857,6 +917,9 @@ export default function PosterConfigurator({ roster }: Props) {
           </div>
         )}
         <div class="pc__footer">
+          {!state.selection.length && (
+            <p class="pc__footer-aide">Ajoute au moins un copain à l’affiche pour passer à l’étape suivante.</p>
+          )}
           <div class="pc__footer-actions">
             {stepIndex > 0 && (
               <button
@@ -870,9 +933,10 @@ export default function PosterConfigurator({ roster }: Props) {
               </button>
             )}
             <button type="button" class="pc__check" onClick={openBig}>
-              Vérifier en grand
+              Aperçu en grand
             </button>
-            {(stepIndex === STEPS.length - 1 || modifier) && (
+            {/* Sauvegarder : à toutes les étapes, dès qu'un copain est sur l'affiche (un brouillon à garder) */}
+            {(state.selection.length > 0 || modifier) && (
               <button type="button" class="pc__check pc__sauver" onClick={sauvegarder} disabled={!state.selection.length}>
                 ♡ Sauvegarder
               </button>

@@ -80,8 +80,43 @@ def boite_dans_cadre(src):
         objets[..., :3] = np.where(trou[..., None], rgb, objets[..., :3])
         objets[..., 3] = np.where(trou, 255, objets[..., 3])
     sortie = PUB / src.replace("-scene.png", "-scene-objets.png")
-    Image.fromarray(objets.astype(np.uint8)).save(sortie, optimize=True)
+    # décor refait à la main quand le rebouchage automatique est trop flou (mur d'enceintes de Fred GloryOwl :
+    # rempli avec des morceaux du mur lui-même, scripts de retouche dans sources/affiches/familles/)
+    retouche = ROOT / "sources/affiches/familles" / f"{slug}-{fam}-objets-retouche.png"
+    if retouche.exists():
+        Image.open(retouche).save(sortie, optimize=True)
+    else:
+        Image.fromarray(objets.astype(np.uint8)).save(sortie, optimize=True)
     return (x0, y0, x0 + sc.shape[1], y0 + sc.shape[0]), plein.size
+
+
+# Familles dont l'affiche toute faite reste fixe (choix d'Elora)
+SANS_ANIMATION = {"botefragile", "branquignol", "ludick"}
+# Copains qui restent fixes sur l'affiche animée de leur famille : décor impossible à refaire proprement
+# derrière eux (Fred GloryOwl devant son mur d'enceintes)
+FIXES = set()
+MASQUES = Path.home() / ".cache/lga/masques"  # binaire compilé de scripts/video/masques.swift
+
+
+def detourer_vision(choix):
+    """Détourage de macOS (« copier le sujet », Vision) : comprend le dessin, donc un kimono blanc reste opaque
+    et le fond vu entre les jambes, sous un bras, derrière une cape… devient transparent."""
+    import subprocess, tempfile
+    src = ROOT / "scripts/video/masques.swift"
+    if not MASQUES.exists() or MASQUES.stat().st_mtime < src.stat().st_mtime:
+        MASQUES.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["swiftc", "-O", str(src), "-o", str(MASQUES)], check=True, capture_output=True)
+    d = Path(tempfile.mkdtemp())
+    subprocess.run([str(MASQUES), str(d), *map(str, choix)], check=True, capture_output=True)
+    frames = []
+    for f in choix:
+        m = d / Path(f).name
+        if not m.exists():
+            return None  # pas de sujet trouvé : on garde l'ancien détourage
+        im = Image.open(f).convert("RGB")
+        im.putalpha(Image.open(m).convert("L").resize(im.size, Image.LANCZOS))
+        frames.append(im)
+    return frames
 
 
 PAS = 2  # une image sur 2 → 15 i/s
@@ -177,21 +212,24 @@ def animer(video, plein=None):
     import bustes  # détourage par remplissage depuis les bords (comme les bustes animés)
 
     sortie = video.replace(".mp4", "-affiche.webp")
-    cache = ROOT / "sources/videos/affiches" / (Path(sortie).parts[-2] + "-" + Path(sortie).stem + "-v3.json")
+    cache = ROOT / "sources/videos/affiches" / (Path(sortie).parts[-2] + "-" + Path(sortie).stem + "-v4.json")
     cache.parent.mkdir(parents=True, exist_ok=True)
     if cache.exists() and (PUB / sortie).exists() and (PUB / sortie).stat().st_mtime > (PUB / video).stat().st_mtime:
         return sortie, tuple(json.loads(cache.read_text()))
     nom = Path(video).stem + "-" + Path(video).parts[-2]
     files = bustes.images(PUB / video, "affiche-" + nom)
     choix = files[2 * PAS :: PAS]
-    frames = [bustes.detourer(f) for f in choix]
+    frames = detourer_vision(choix)
+    if not frames:
+        # repli : remplissage depuis les bords + trous bouchés grâce à la vidéo d'origine (fond gris)
+        print("  (détourage Vision impossible, ancien détourage pour", video, ")")
+        frames = [bustes.detourer(f) for f in choix]
+        fw, fh = frames[0].size
+        orig = original(video)
+        if orig:
+            ofiles = bustes.images(orig[0], "orig-" + nom)[2 * PAS :: PAS]
+            frames = [boucher_trous(f, fond_gris(o, orig[1], (fw, fh))) for f, o in zip(frames, ofiles)]
     fw, fh = frames[0].size
-    orig = original(video)
-    if orig:
-        ofiles = bustes.images(orig[0], "orig-" + nom)[2 * PAS :: PAS]
-        frames = [boucher_trous(f, fond_gris(o, orig[1], (fw, fh))) for f, o in zip(frames, ofiles)]
-    else:
-        print("  (pas de vidéo d'origine trouvée pour", video, ")")
     boite = None
     for f in frames:
         b = f.getchannel("A").point(lambda v: 255 if v > 10 else 0).getbbox()
@@ -220,6 +258,8 @@ def main():
     data, fonds = {}, {}
     seules = [a for a in sys.argv[1:] if not a.startswith("--")]
     for fam, r in recettes.items():
+        if fam in SANS_ANIMATION:
+            continue
         if seules and fam not in seules:
             continue
         anim, reste = [], []
@@ -227,7 +267,7 @@ def main():
             slug = m["src"].split("/")[2]
             look = m["src"].split("/")[3].replace("-cutout.png", "").replace("-scene.png", "")
             v = videos.get(f"{slug}/{look}")
-            if not v:
+            if not v or (fam, slug) in FIXES:
                 reste.append(m)
                 continue
             (x0, y0, x1, y1), (cw, ch) = boite_dans_cadre(m["src"])

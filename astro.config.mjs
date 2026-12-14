@@ -10,6 +10,8 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'ignore',
   integrations: [preact()],
+  // Pas de barre d'outils Astro en local : elle cachait les liens du bas de page.
+  devToolbar: { enabled: false },
   vite: {
     build: {
       // Polices principales (latin) intégrées dans la feuille de style : le texte s'affiche tout de suite

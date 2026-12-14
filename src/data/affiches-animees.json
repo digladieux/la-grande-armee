@@ -1,1 +1,820 @@
-{}
+{
+ "gaulois": {
+  "fond": "images/modeles/animees/gaulois.webp",
+  "videos": [
+   {
+    "slug": "turquet",
+    "src": "images/personnages/turquet/gaulois-chute-affiche.webp",
+    "x": -1.835,
+    "y": 9.202,
+    "w": 31.467,
+    "h": 49.041,
+    "z": 20,
+    "flip": false
+   },
+   {
+    "slug": "petit",
+    "src": "images/personnages/petit/gaulois-anim-affiche.webp",
+    "x": 60.111,
+    "y": 44.897,
+    "w": 10.241,
+    "h": 38.216,
+    "z": 22,
+    "flip": false
+   },
+   {
+    "slug": "merlot",
+    "src": "images/personnages/merlot/gaulois-salut-affiche.webp",
+    "x": 47.911,
+    "y": 38.188,
+    "w": 15.327,
+    "h": 43.056,
+    "z": 24,
+    "flip": false
+   },
+   {
+    "slug": "dim",
+    "src": "images/personnages/dim/gaulois-anim-affiche.webp",
+    "x": 21.586,
+    "y": 46.795,
+    "w": 23.401,
+    "h": 36.312,
+    "z": 26,
+    "flip": false
+   },
+   {
+    "slug": "lenoir",
+    "src": "images/personnages/lenoir/gaulois-anim-affiche.webp",
+    "x": 6.696,
+    "y": 45.798,
+    "w": 22.044,
+    "h": 32.473,
+    "z": 28,
+    "flip": false
+   },
+   {
+    "slug": "dauby",
+    "src": "images/personnages/dauby/gaulois-potion-affiche.webp",
+    "x": 40.19,
+    "y": 53.081,
+    "w": 21.704,
+    "h": 33.78,
+    "z": 30,
+    "flip": false
+   },
+   {
+    "slug": "guigui",
+    "src": "images/personnages/guigui/gaulois-course-affiche.webp",
+    "x": 72.961,
+    "y": 50.484,
+    "w": 28.205,
+    "h": 39.053,
+    "z": 32,
+    "flip": false
+   },
+   {
+    "slug": "fred",
+    "src": "images/personnages/fred/gaulois-anim-affiche.webp",
+    "x": 65.033,
+    "y": 46.376,
+    "w": 21.988,
+    "h": 31.462,
+    "z": 34,
+    "flip": false
+   },
+   {
+    "slug": "coco",
+    "src": "images/personnages/coco/gaulois-marche-affiche.webp",
+    "x": -0.183,
+    "y": 63.033,
+    "w": 20.601,
+    "h": 27.36,
+    "z": 36,
+    "flip": false
+   },
+   {
+    "slug": "nael",
+    "src": "images/personnages/nael/gaulois-lyre-affiche.webp",
+    "x": 59.108,
+    "y": 61.044,
+    "w": 21.384,
+    "h": 29.662,
+    "z": 38,
+    "flip": false
+   }
+  ],
+  "calques": []
+ },
+ "izi-karate": {
+  "fond": "images/modeles/animees/izi-karate.webp",
+  "videos": [
+   {
+    "slug": "turquet",
+    "src": "images/personnages/turquet/izikarate-anim-affiche.webp",
+    "x": 0.81,
+    "y": 44.414,
+    "w": 22.739,
+    "h": 32.324,
+    "z": 20,
+    "flip": false
+   },
+   {
+    "slug": "donne",
+    "src": "images/personnages/donne/izikarate-anim-affiche.webp",
+    "x": 82.467,
+    "y": 34.078,
+    "w": 15.14,
+    "h": 41.504,
+    "z": 22,
+    "flip": false
+   },
+   {
+    "slug": "merlot",
+    "src": "images/personnages/merlot/izikarate-anim-affiche.webp",
+    "x": 73.945,
+    "y": 32.341,
+    "w": 14.196,
+    "h": 42.319,
+    "z": 24,
+    "flip": false
+   },
+   {
+    "slug": "nael",
+    "src": "images/personnages/nael/izikarate-garde-affiche.webp",
+    "x": 77.54,
+    "y": 54.832,
+    "w": 15.98,
+    "h": 21.123,
+    "z": 26,
+    "flip": false
+   },
+   {
+    "slug": "aubin",
+    "src": "images/personnages/aubin/izikarate-anim-affiche.webp",
+    "x": 29.332,
+    "y": 60.509,
+    "w": 24.877,
+    "h": 32.405,
+    "z": 40,
+    "flip": false
+   },
+   {
+    "slug": "laurent",
+    "src": "images/personnages/laurent/izikarate-anim-affiche.webp",
+    "x": 7.507,
+    "y": 41.463,
+    "w": 26.047,
+    "h": 34.96,
+    "z": 30,
+    "flip": false
+   },
+   {
+    "slug": "guigui",
+    "src": "images/personnages/guigui/izikarate-anim-affiche.webp",
+    "x": 25.524,
+    "y": 26.797,
+    "w": 18.686,
+    "h": 56.277,
+    "z": 42,
+    "flip": false
+   },
+   {
+    "slug": "dim",
+    "src": "images/personnages/dim/izikarate-danse-affiche.webp",
+    "x": 60.54,
+    "y": 30.675,
+    "w": 18.427,
+    "h": 47.597,
+    "z": 34,
+    "flip": false
+   },
+   {
+    "slug": "dauby",
+    "src": "images/personnages/dauby/izikarate-kata-affiche.webp",
+    "x": 32.96,
+    "y": 39.463,
+    "w": 24.168,
+    "h": 36.157,
+    "z": 36,
+    "flip": false
+   },
+   {
+    "slug": "fred",
+    "src": "images/personnages/fred/izikarate-anim-affiche.webp",
+    "x": 44.76,
+    "y": 40.552,
+    "w": 21.817,
+    "h": 34.698,
+    "z": 38,
+    "flip": false
+   }
+  ],
+  "calques": []
+ },
+ "bouffetout": {
+  "fond": "images/modeles/animees/bouffetout.webp",
+  "videos": [
+   {
+    "slug": "guigui",
+    "src": "images/personnages/guigui/bouffetout-anim-affiche.webp",
+    "x": 7.866,
+    "y": 35.075,
+    "w": 20.453,
+    "h": 36.427,
+    "z": 20,
+    "flip": false
+   },
+   {
+    "slug": "dim",
+    "src": "images/personnages/dim/bouffetout-shaker-affiche.webp",
+    "x": 68.876,
+    "y": 42.19,
+    "w": 13.518,
+    "h": 36.891,
+    "z": 22,
+    "flip": false
+   },
+   {
+    "slug": "szabo",
+    "src": "images/personnages/szabo/bouffetout-anim-affiche.webp",
+    "x": 0.445,
+    "y": 39.242,
+    "w": 19.205,
+    "h": 40.796,
+    "z": 24,
+    "flip": false
+   },
+   {
+    "slug": "hugo",
+    "src": "images/personnages/hugo/bouffetout-anim-affiche.webp",
+    "x": 80.086,
+    "y": 44.581,
+    "w": 20.264,
+    "h": 38.724,
+    "z": 26,
+    "flip": false
+   },
+   {
+    "slug": "saby",
+    "src": "images/personnages/saby/bouffetout-anim-affiche.webp",
+    "x": 51.87,
+    "y": 46.368,
+    "w": 17.648,
+    "h": 37.881,
+    "z": 28,
+    "flip": false
+   },
+   {
+    "slug": "turquet",
+    "src": "images/personnages/turquet/bouffetout-anim-affiche.webp",
+    "x": 41.13,
+    "y": 44.725,
+    "w": 12.765,
+    "h": 29.973,
+    "z": 30,
+    "flip": false
+   },
+   {
+    "slug": "merlot",
+    "src": "images/personnages/merlot/bouffetout-anim-affiche.webp",
+    "x": 18.678,
+    "y": 47.648,
+    "w": 19.277,
+    "h": 34.327,
+    "z": 32,
+    "flip": false
+   },
+   {
+    "slug": "coco",
+    "src": "images/personnages/coco/bouffetout-anim-affiche.webp",
+    "x": 60.422,
+    "y": 47.412,
+    "w": 12.876,
+    "h": 38.296,
+    "z": 34,
+    "flip": false
+   },
+   {
+    "slug": "fred",
+    "src": "images/personnages/fred/bouffetout-cuisine-affiche.webp",
+    "x": 30.767,
+    "y": 43.217,
+    "w": 17.723,
+    "h": 43.827,
+    "z": 36,
+    "flip": false
+   },
+   {
+    "slug": "dauby",
+    "src": "images/personnages/dauby/bouffetout-anim-affiche.webp",
+    "x": 73.487,
+    "y": 53.969,
+    "w": 13.39,
+    "h": 34.631,
+    "z": 38,
+    "flip": false
+   }
+  ],
+  "calques": []
+ },
+ "gochofacho": {
+  "fond": "images/modeles/animees/gochofacho.webp",
+  "videos": [
+   {
+    "slug": "guigui",
+    "src": "images/personnages/guigui/gochofacho-anim-affiche.webp",
+    "x": 7.577,
+    "y": 38.14,
+    "w": 16.485,
+    "h": 41.568,
+    "z": 20,
+    "flip": false
+   },
+   {
+    "slug": "turquet",
+    "src": "images/personnages/turquet/gochofacho-anim-affiche.webp",
+    "x": 32.536,
+    "y": 47.607,
+    "w": 10.17,
+    "h": 35.494,
+    "z": 22,
+    "flip": false
+   },
+   {
+    "slug": "saby",
+    "src": "images/personnages/saby/gochofacho-anim-affiche.webp",
+    "x": 62.275,
+    "y": 45.479,
+    "w": 12.928,
+    "h": 37.456,
+    "z": 26,
+    "flip": false
+   },
+   {
+    "slug": "coco",
+    "src": "images/personnages/coco/gochofacho-censure-affiche.webp",
+    "x": 71.379,
+    "y": 48.964,
+    "w": 18.868,
+    "h": 36.351,
+    "z": 28,
+    "flip": false
+   },
+   {
+    "slug": "aubin",
+    "src": "images/personnages/aubin/gochofacho-marche-affiche.webp",
+    "x": 17.568,
+    "y": 53.399,
+    "w": 18.31,
+    "h": 32.966,
+    "z": 32,
+    "flip": false
+   },
+   {
+    "slug": "donne",
+    "src": "images/personnages/donne/gochofacho-censure-affiche.webp",
+    "x": 38.15,
+    "y": 49.244,
+    "w": 20.085,
+    "h": 40.285,
+    "z": 34,
+    "flip": false
+   },
+   {
+    "slug": "szabo",
+    "src": "images/personnages/szabo/gochofacho-micro-affiche.webp",
+    "x": -0.981,
+    "y": 44.254,
+    "w": 15.868,
+    "h": 45.547,
+    "z": 36,
+    "flip": false
+   },
+   {
+    "slug": "nael",
+    "src": "images/personnages/nael/gochofacho-anim-affiche.webp",
+    "x": 58.963,
+    "y": 58.296,
+    "w": 10.106,
+    "h": 26.591,
+    "z": 38,
+    "flip": false
+   }
+  ],
+  "calques": [
+   {
+    "src": "images/modeles/animees/gochofacho/0.webp",
+    "x": 47.455,
+    "y": 42.7,
+    "w": 20.129,
+    "h": 43.2,
+    "z": 24,
+    "flip": false
+   },
+   {
+    "src": "images/modeles/animees/gochofacho/1.webp",
+    "x": 86.037,
+    "y": 51.37,
+    "w": 15.166,
+    "h": 35.62,
+    "z": 30,
+    "flip": false
+   }
+  ]
+ },
+ "mignon": {
+  "fond": "images/modeles/animees/mignon.webp",
+  "videos": [
+   {
+    "slug": "dauby",
+    "src": "images/personnages/dauby/mignon-anim-affiche.webp",
+    "x": 20.445,
+    "y": 40.148,
+    "w": 7.271,
+    "h": 24.043,
+    "z": 36,
+    "flip": false
+   },
+   {
+    "slug": "coco",
+    "src": "images/personnages/coco/mignon-anim-affiche.webp",
+    "x": 26.005,
+    "y": 41.614,
+    "w": 11.67,
+    "h": 20.69,
+    "z": 34,
+    "flip": false
+   }
+  ],
+  "calques": [
+   {
+    "src": "images/modeles/animees/mignon/0.webp",
+    "x": 38.359,
+    "y": 43.49,
+    "w": 5.722,
+    "h": 13.85,
+    "z": 40,
+    "flip": false
+   },
+   {
+    "src": "images/modeles/animees/mignon/1.webp",
+    "x": 66.681,
+    "y": 23.35,
+    "w": 26.519,
+    "h": 70.03,
+    "z": 20,
+    "flip": false
+   },
+   {
+    "src": "images/modeles/animees/mignon/2.webp",
+    "x": 46.005,
+    "y": 32.43,
+    "w": 7.131,
+    "h": 27.14,
+    "z": 38,
+    "flip": false
+   },
+   {
+    "src": "images/modeles/animees/mignon/3.webp",
+    "x": 14.98,
+    "y": 47.75,
+    "w": 40.68,
+    "h": 44.57,
+    "z": 18,
+    "flip": false
+   }
+  ]
+ },
+ "beauf": {
+  "fond": "images/modeles/animees/beauf.webp",
+  "videos": [
+   {
+    "slug": "guigui",
+    "src": "images/personnages/guigui/beauf-anim-affiche.webp",
+    "x": 3.439,
+    "y": 36.463,
+    "w": 34.584,
+    "h": 26.799,
+    "z": 20,
+    "flip": false
+   },
+   {
+    "slug": "dim",
+    "src": "images/personnages/dim/beauf-salut-affiche.webp",
+    "x": 48.591,
+    "y": 35.041,
+    "w": 30.009,
+    "h": 50.263,
+    "z": 22,
+    "flip": false
+   },
+   {
+    "slug": "turquet",
+    "src": "images/personnages/turquet/beauf-anim-affiche.webp",
+    "x": 25.638,
+    "y": 36.074,
+    "w": 29.649,
+    "h": 51.207,
+    "z": 24,
+    "flip": true
+   },
+   {
+    "slug": "nael",
+    "src": "images/personnages/nael/beauf-danse-affiche.webp",
+    "x": 83.201,
+    "y": 58.456,
+    "w": 14.606,
+    "h": 28.531,
+    "z": 26,
+    "flip": false
+   },
+   {
+    "slug": "lenoir",
+    "src": "images/personnages/lenoir/beauf-anim-affiche.webp",
+    "x": 18.101,
+    "y": 47.558,
+    "w": 16.312,
+    "h": 36.738,
+    "z": 28,
+    "flip": false
+   },
+   {
+    "slug": "merlot",
+    "src": "images/personnages/merlot/beauf-anim-affiche.webp",
+    "x": 3.41,
+    "y": 34.484,
+    "w": 18.354,
+    "h": 48.93,
+    "z": 48,
+    "flip": false
+   },
+   {
+    "slug": "coco",
+    "src": "images/personnages/coco/beauf-anim-affiche.webp",
+    "x": 39.247,
+    "y": 42.218,
+    "w": 24.086,
+    "h": 42.868,
+    "z": 44,
+    "flip": false
+   },
+   {
+    "slug": "fred",
+    "src": "images/personnages/fred/beauf-anim-affiche.webp",
+    "x": 68.039,
+    "y": 38.379,
+    "w": 14.341,
+    "h": 42.76,
+    "z": 46,
+    "flip": false
+   }
+  ],
+  "calques": []
+ },
+ "troubadour": {
+  "fond": "images/modeles/animees/troubadour.webp",
+  "videos": [
+   {
+    "slug": "dauby",
+    "src": "images/personnages/dauby/troubadour-anim-affiche.webp",
+    "x": -4.335,
+    "y": 21.003,
+    "w": 35.071,
+    "h": 61.081,
+    "z": 20,
+    "flip": false
+   },
+   {
+    "slug": "fred",
+    "src": "images/personnages/fred/troubadour-anim-affiche.webp",
+    "x": 25.887,
+    "y": 29.792,
+    "w": 33.28,
+    "h": 57.456,
+    "z": 22,
+    "flip": false
+   },
+   {
+    "slug": "theo",
+    "src": "images/personnages/theo/troubadour-epee-affiche.webp",
+    "x": 15.079,
+    "y": 38.772,
+    "w": 29.191,
+    "h": 45.804,
+    "z": 24,
+    "flip": false
+   },
+   {
+    "slug": "guigui",
+    "src": "images/personnages/guigui/troubadour-anim-affiche.webp",
+    "x": 73.59,
+    "y": 23.176,
+    "w": 29.977,
+    "h": 59.592,
+    "z": 26,
+    "flip": false
+   },
+   {
+    "slug": "dim",
+    "src": "images/personnages/dim/troubadour-anim-affiche.webp",
+    "x": 57.851,
+    "y": 43.319,
+    "w": 22.915,
+    "h": 43.202,
+    "z": 28,
+    "flip": false
+   },
+   {
+    "slug": "coco",
+    "src": "images/personnages/coco/troubadour-anim-affiche.webp",
+    "x": 40.364,
+    "y": 33.212,
+    "w": 30.824,
+    "h": 54.162,
+    "z": 30,
+    "flip": false
+   }
+  ],
+  "calques": []
+ },
+ "gloriole": {
+  "fond": "images/modeles/animees/gloriole.webp",
+  "videos": [
+   {
+    "slug": "dim",
+    "src": "images/personnages/dim/gloriole-anim-affiche.webp",
+    "x": 62.941,
+    "y": 39.882,
+    "w": 28.95,
+    "h": 47.701,
+    "z": 16,
+    "flip": false
+   },
+   {
+    "slug": "dauby",
+    "src": "images/personnages/dauby/gloriole-anim-affiche.webp",
+    "x": 18.536,
+    "y": 39.657,
+    "w": 18.651,
+    "h": 47.201,
+    "z": 20,
+    "flip": false
+   },
+   {
+    "slug": "petit",
+    "src": "images/personnages/petit/gloriole-anim-affiche.webp",
+    "x": 48.109,
+    "y": 35.705,
+    "w": 24.621,
+    "h": 50.43,
+    "z": 20,
+    "flip": false
+   },
+   {
+    "slug": "fred",
+    "src": "images/personnages/fred/gloriole-anim-affiche.webp",
+    "x": 35.268,
+    "y": 40.072,
+    "w": 19.763,
+    "h": 48.36,
+    "z": 16,
+    "flip": false
+   },
+   {
+    "slug": "nael",
+    "src": "images/personnages/nael/gloriole-anim-affiche.webp",
+    "x": 5.871,
+    "y": 46.339,
+    "w": 17.625,
+    "h": 37.345,
+    "z": 12,
+    "flip": false
+   },
+   {
+    "slug": "coco",
+    "src": "images/personnages/coco/gloriole-anim-affiche.webp",
+    "x": 69.747,
+    "y": 32.675,
+    "w": 31.469,
+    "h": 55.944,
+    "z": 14,
+    "flip": false
+   }
+  ],
+  "calques": [
+   {
+    "src": "images/modeles/animees/gloriole/0.webp",
+    "x": 29.968,
+    "y": 43.26,
+    "w": 28.685,
+    "h": 45.24,
+    "z": 15,
+    "flip": false
+   },
+   {
+    "src": "images/modeles/animees/gloriole/1.webp",
+    "x": -1.398,
+    "y": 44.72,
+    "w": 23.536,
+    "h": 39.83,
+    "z": 11,
+    "flip": false
+   },
+   {
+    "src": "images/modeles/animees/gloriole/2.webp",
+    "x": 89.172,
+    "y": 41.36,
+    "w": 11.696,
+    "h": 42.15,
+    "z": 10,
+    "flip": false
+   }
+  ]
+ },
+ "france58": {
+  "fond": "images/modeles/animees/france58.webp",
+  "videos": [
+   {
+    "slug": "turquet",
+    "src": "images/personnages/turquet/france58-anim-affiche.webp",
+    "x": 6.122,
+    "y": 40.741,
+    "w": 25.756,
+    "h": 53.948,
+    "z": 16,
+    "flip": false
+   },
+   {
+    "slug": "dim",
+    "src": "images/personnages/dim/france58-anim-affiche.webp",
+    "x": 31.115,
+    "y": 50.296,
+    "w": 25.593,
+    "h": 41.861,
+    "z": 18,
+    "flip": false
+   },
+   {
+    "slug": "guigui",
+    "src": "images/personnages/guigui/france58-anim-affiche.webp",
+    "x": 47.607,
+    "y": 42.751,
+    "w": 25.195,
+    "h": 42.036,
+    "z": 12,
+    "flip": false
+   },
+   {
+    "slug": "fred",
+    "src": "images/personnages/fred/france58-anim-affiche.webp",
+    "x": 53.414,
+    "y": 52.718,
+    "w": 18.097,
+    "h": 36.597,
+    "z": 60,
+    "flip": false
+   },
+   {
+    "slug": "nael",
+    "src": "images/personnages/nael/france58-anim-affiche.webp",
+    "x": 16.95,
+    "y": 36.312,
+    "w": 23.995,
+    "h": 55.887,
+    "z": 16,
+    "flip": false
+   },
+   {
+    "slug": "donne",
+    "src": "images/personnages/donne/france58-anim-affiche.webp",
+    "x": 66.111,
+    "y": 32.895,
+    "w": 30.105,
+    "h": 53.37,
+    "z": 58,
+    "flip": false
+   },
+   {
+    "slug": "merlot",
+    "src": "images/personnages/merlot/france58-anim-affiche.webp",
+    "x": 22.087,
+    "y": 36.145,
+    "w": 27.163,
+    "h": 49.245,
+    "z": 14,
+    "flip": false
+   },
+   {
+    "slug": "dauby",
+    "src": "images/personnages/dauby/france58-anim-affiche.webp",
+    "x": 56.942,
+    "y": 37.126,
+    "w": 27.448,
+    "h": 57.025,
+    "z": 58,
+    "flip": false
+   }
+  ],
+  "calques": []
+ }
+}

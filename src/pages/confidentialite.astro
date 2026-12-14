@@ -1,5 +1,76 @@
 ---
 import PageShell from '@/layouts/PageShell.astro';
+import Legal from '@/components/ui/Legal.astro';
+import { url } from '@/lib/url';
 ---
 
-<PageShell title="Politique de confidentialité" eyebrow="Informations légales" accent="orange" />
+<PageShell
+  title="Confidentialité"
+  eyebrow="Informations légales"
+  accent="orange"
+  description="Comment La Grande Armée utilise (très peu) tes données personnelles."
+>
+  <Legal maj="14 décembre 2026">
+    <p>
+      En bref : <strong>pas de compte, pas de cookies, pas de publicité, pas de statistiques de visite.</strong> Les
+      seules informations qui quittent ton navigateur sont celles que tu envoies avec une commande.
+    </p>
+
+    <h2>Qui s'occupe de tes données ?</h2>
+    <p>
+      Elora Le Breton, éditrice du site (voir les <a href={url('/mentions-legales')}>mentions légales</a>), est
+      responsable des données décrites ici.
+    </p>
+
+    <h2>Quand tu passes une commande</h2>
+    <p>Le formulaire du <a href={url('/panier')}>panier</a> envoie à Elora :</p>
+    <ul>
+      <li>ton prénom ;</li>
+      <li>ton numéro de téléphone ou ton adresse e-mail (ce que tu choisis de donner) ;</li>
+      <li>ton petit message, si tu en écris un ;</li>
+      <li>la composition de tes affiches (copains, décor, textes, format, quantité).</li>
+    </ul>
+    <p>
+      Ces informations servent uniquement à préparer ta commande et à te recontacter à son sujet. Elles ne sont ni
+      vendues, ni partagées, ni utilisées pour de la publicité.
+    </p>
+    <p>
+      Elles sont enregistrées dans un tableau Google Sheets privé, accessible seulement à Elora (service fourni par
+      Google, qui peut stocker les données hors de l'Union européenne, avec les garanties prévues par le RGPD).
+    </p>
+    <p>
+      Elles sont gardées le temps de la commande, puis supprimées au plus tard <strong>un an</strong> après la remise
+      de l'affiche.
+    </p>
+
+    <h2>Ce qui reste sur ton appareil</h2>
+    <p>
+      Ton panier, tes affiches sauvegardées et ton record à La Grande Course sont gardés dans le stockage local de
+      ton navigateur. Ils ne sont jamais envoyés à personne : c'est juste pour que tu les retrouves en revenant. Pour
+      les effacer, il suffit de vider les données du site dans ton navigateur.
+    </p>
+
+    <h2>Cookies et statistiques</h2>
+    <p>
+      Le site n'utilise <strong>aucun cookie</strong>, aucun outil de mesure d'audience et aucun traceur. Les polices
+      et les images sont servies par le site lui-même.
+    </p>
+
+    <h2>Hébergement</h2>
+    <p>
+      Comme tout hébergeur, GitHub (qui héberge le site) peut enregistrer techniquement l'adresse IP des visiteurs,
+      pour la sécurité et le bon fonctionnement du service. Elora n'a pas accès à ces informations.
+    </p>
+
+    <h2>Tes droits</h2>
+    <p>
+      Tu peux à tout moment demander à voir, corriger ou supprimer les informations te concernant, ou t'opposer à leur
+      utilisation : contacte simplement Elora, par le même moyen qu'elle a utilisé pour te recontacter ou via le
+      petit message du formulaire de commande.
+    </p>
+    <p>
+      Si tu estimes que tes droits ne sont pas respectés, tu peux aussi t'adresser à la CNIL{" "}
+      (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).
+    </p>
+  </Legal>
+</PageShell>

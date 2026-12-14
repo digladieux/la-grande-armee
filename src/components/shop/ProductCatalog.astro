@@ -17,7 +17,11 @@ const { products } = Astro.props;
   {products.map((p, i) => (
     <li class:list={['catalog__item', { 'is-flipped': i % 2 === 1 }]} style={`--c: var(--${p.color})`} id={p.slug}>
       <div class="catalog__media">
-        {p.image ? (
+        {p.homeMosaic ? (
+          <div class="catalog__mosaic">
+            {p.homeMosaic.map((m) => <img src={url(`/${m}`)} alt="" width="240" height="362" loading="lazy" decoding="async" />)}
+          </div>
+        ) : p.image ? (
           <img data-tourne={p.images ? JSON.stringify(p.images.map((i) => url(`/${i}`))) : undefined} src={url(`/${p.image}`)} alt="" width="1000" height="1000" class:list={[{ 'is-contain': p.fit === 'contain' }]} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
         ) : (
           <div class="catalog__placeholder" aria-hidden="true">
@@ -38,7 +42,12 @@ const { products } = Astro.props;
           </ul>
         )}
         <div class="catalog__foot">
-          <span class="catalog__price">{p.price ?? 'Prix à venir'}</span>
+          {p.price && (
+            <span class="catalog__price">
+              {p.price}
+              {p.priceNote && <small class="catalog__price-note">{p.priceNote}</small>}
+            </span>
+          )}
           {p.cta && <CTA href={p.cta.href}>{p.cta.label}</CTA>}
         </div>
       </div>
@@ -47,6 +56,13 @@ const { products } = Astro.props;
 </ol>
 
 <style>
+  /* Visuel tiré au hasard : caché le temps que le script choisisse et charge la bonne image */
+  img[data-tourne]:not([data-pret]) {
+    opacity: 0;
+  }
+  img[data-tourne] {
+    transition: opacity 0.2s ease;
+  }
   .catalog {
     display: grid;
     gap: clamp(28px, 5vw, 56px);
@@ -86,6 +102,21 @@ const { products } = Astro.props;
     padding: 6%;
     background: #fff;
     box-sizing: border-box;
+  }
+  /* Mosaïque de petits GIF (comme sur l'accueil) : 3 × 2 cartes animées sur fond blanc */
+  .catalog__mosaic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: center;
+    gap: 4%;
+    height: 100%;
+    padding: 5%;
+    box-sizing: border-box;
+    background: #fff;
+  }
+  .catalog__media .catalog__mosaic img {
+    height: auto;
+    border-radius: 6px;
   }
   .catalog__placeholder {
     display: grid;
@@ -167,9 +198,17 @@ const { products } = Astro.props;
     font-weight: 700;
     color: var(--ink-soft);
   }
+  .catalog__price-note {
+    display: block;
+    max-width: 34ch;
+    margin-top: 2px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
   @media (max-width: 760px) {
     .catalog__item {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     /* Téléphone : visuel plus petit, pour que chaque produit tienne presque sur un écran */
     .catalog__media {
@@ -187,5 +226,21 @@ const { products } = Astro.props;
   document.querySelectorAll<HTMLImageElement>('img[data-tourne]').forEach((img) => {
     const liste: string[] = JSON.parse(img.dataset.tourne!);
     img.src = liste[Math.floor(Math.random() * liste.length)];
+    // montrée seulement une fois la bonne affiche chargée (pas d'ancienne affiche qui clignote dessous)
+    const montrer = () => (img.dataset.pret = '1');
+    if (img.complete && img.naturalWidth) montrer();
+    else {
+      img.addEventListener('load', montrer, { once: true });
+      img.addEventListener('error', montrer, { once: true });
+    }
+    // Affiche toute faite d'une famille : « Créer mon affiche » (et l'image) ouvrent directement ce modèle,
+    // comme sur l'accueil. Créer de A à Z : menu « Créer mon affiche » ou bouton du haut de l'accueil.
+    const famille = img.src.match(/boutique\/affiches\/([a-z0-9-]+)\.webp/)?.[1];
+    const lien = img.closest('li')?.querySelector<HTMLAnchorElement>('a[href*="creer-mon-affiche"]');
+    if (famille && lien) {
+      lien.href = `${lien.href.split(/[?#]/)[0]}?modele=${famille}`;
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', () => (location.href = lien.href));
+    }
   });
 </script>

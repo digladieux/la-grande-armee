@@ -306,6 +306,13 @@ const vars = (b: HeroBust) => `--k:${b.k}; --ox:${b.o[0]}%; --oy:${b.o[1]}%`;
     60% { rotate: 2.5deg; }
   }
 
+  /* Tablette : « des nouvelles familles » un peu plus à gauche, loin de « une quinzaine de copains » */
+  @media (max-width: 1100px) {
+    :global(.hero__note--3) {
+      right: calc(var(--gutter) + 33%);
+      top: 16%;
+    }
+  }
   @media (max-width: 720px) {
     .hero__group {
       --n-mobile: calc(var(--n) - 2);
@@ -323,6 +330,18 @@ const vars = (b: HeroBust) => `--k:${b.k}; --ox:${b.o[0]}%; --oy:${b.o[1]}%`;
     }
     :global(.hero__note--1) {
       top: 0;
+    }
+    /* Téléphone : chaque phrase garde sa moitié de largeur et passe à la ligne s'il le faut
+       (texte agrandi dans les réglages du téléphone, Samsung…) : elles ne se touchent jamais. */
+    .hero__stage :global(.hero__note--1),
+    .hero__stage :global(.hero__note--2) {
+      max-width: 44%;
+    }
+    .hero__stage :global(.hero__note .annotation__text) {
+      white-space: normal;
+    }
+    .hero__stage :global(.hero__note--2 .annotation__text) {
+      text-align: right;
     }
     .hero__scene {
       margin-inline: 0;

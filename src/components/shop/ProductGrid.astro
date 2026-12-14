@@ -51,6 +51,13 @@ const href = (p: Product) => {
 </ul>
 
 <style>
+  /* Visuel tiré au hasard : caché le temps que le script choisisse et charge la bonne image */
+  img[data-tourne]:not([data-pret]) {
+    opacity: 0;
+  }
+  img[data-tourne] {
+    transition: opacity 0.2s ease;
+  }
   .shop__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -176,6 +183,13 @@ const href = (p: Product) => {
   document.querySelectorAll<HTMLImageElement>('img[data-tourne]').forEach((img) => {
     const liste: string[] = JSON.parse(img.dataset.tourne!);
     img.src = liste[Math.floor(Math.random() * liste.length)];
+    // montrée seulement une fois la bonne affiche chargée (pas d'ancienne affiche qui clignote dessous)
+    const montrer = () => (img.dataset.pret = '1');
+    if (img.complete && img.naturalWidth) montrer();
+    else {
+      img.addEventListener('load', montrer, { once: true });
+      img.addEventListener('error', montrer, { once: true });
+    }
     // Affiche toute faite d'une famille : le clic ouvre directement les modèles tout faits sur cette famille
     const famille = img.src.match(/boutique\/affiches\/([a-z-]+)\.webp/)?.[1];
     const lien = img.closest<HTMLAnchorElement>('a[href*="creer-mon-affiche"]');

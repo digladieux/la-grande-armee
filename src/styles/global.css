@@ -99,8 +99,17 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Rien ne dépasse sur le côté, même avec le texte agrandi dans les réglages du téléphone */
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
 }
 
 body {
@@ -111,7 +120,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip (pas hidden) : coupe ce qui dépasse sans empêcher les éléments « collés » à l'écran */
+  overflow-x: clip;
 }
 
 img,

@@ -191,6 +191,11 @@
 .poster-member.is-selected {
   touch-action: none;
 }
+/* Image pas encore prête : invisible (évite l'apparition décalée sur téléphone), l'animation part ensuite */
+.poster-member:not([data-pret]) {
+  visibility: hidden;
+  animation: none;
+}
 .poster-member:active {
   cursor: grabbing;
 }
@@ -200,7 +205,7 @@
 .poster-member__img {
   display: block;
   height: 100%;
-  width: auto;
+  width: 100%;
   max-width: none;
   pointer-events: none;
   user-select: none;
@@ -267,7 +272,7 @@
   border-radius: calc(var(--radius) * 1.5);
   background: var(--paper);
   box-shadow: 6px 6px 0 var(--ink);
-  overflow: hidden;
+  overflow: clip; /* (pas hidden : la barre du bas doit pouvoir rester collée à l'écran) */
 }
 .pc__steps {
   display: flex;
@@ -511,6 +516,23 @@
 .pc__roster-head span {
   font-family: var(--font-display);
   font-size: 1.2rem;
+}
+.pc__aide {
+  margin: -4px 0 12px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.pc__footer:has(.pc__footer-aide) {
+  flex-wrap: wrap;
+}
+.pc__footer-aide {
+  flex: 1 0 100%;
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink-soft);
 }
 .pc__roster {
   display: grid;
@@ -844,7 +866,7 @@
     gap: 24px;
   }
   .pc__steps {
-    flex-wrap: nowrap;
+    /* sur une ligne si elles tiennent ; sinon (texte agrandi) à la ligne plutôt que coupées */
     gap: 2px;
     padding: 8px;
   }
@@ -1045,6 +1067,21 @@
   font-weight: 400;
   font-size: 1.3rem;
   text-transform: uppercase;
+}
+.pc__editbar-aide {
+  flex: 1 0 100%;
+  margin: -4px 0 0;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+.pc__editbar-aide span {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
 }
 .pc__editbar-tools {
   display: flex;
@@ -1408,12 +1445,29 @@
     width: 100%;
     flex-wrap: wrap;
   }
+  /* Barre compacte : « Aperçu en grand » et « Sauvegarder »
+     côte à côte, « Étape suivante » en dessous sur toute la largeur */
+  .pc__footer {
+    padding-block: 8px;
+  }
+  .pc__footer-actions {
+    gap: 8px;
+  }
   .pc__footer-actions .pc__check {
-    flex: 0 0 auto;
-    padding: 0 14px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+  .pc__footer-actions .pc__prev {
+    height: 40px;
+    width: 32px;
   }
   .pc__footer-actions .pc__cart {
-    flex: 1 1 auto;
+    flex: 1 0 100%;
+    min-height: 44px;
     padding: 0 12px;
   }
 }
@@ -1439,4 +1493,47 @@
 .pc__editbar-tools button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+/* Aperçu en grand : barre compacte (nom + « Terminé » sur une ligne, tous les boutons sur une seule ligne)
+   pour laisser le plus de place possible à l'affiche */
+.pc-big__bar .pc__editbar {
+  gap: 6px 10px;
+  min-height: 0;
+}
+.pc-big__bar .pc__editbar-name {
+  font-size: 1.05rem;
+}
+.pc-big__bar .pc__editbar-ok {
+  order: 1;
+  height: 32px;
+  padding-inline: 14px;
+}
+.pc-big__bar .pc__editbar-tools {
+  order: 2;
+  flex: 1 0 100%;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 4px;
+}
+.pc-big__bar .pc__editbar-tools button {
+  flex: 0 1 auto;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 clamp(5px, 1.8vw, 12px);
+  font-size: clamp(0.66rem, 3.2vw, 0.85rem);
+  white-space: nowrap;
+}
+.pc-big__close {
+  flex-shrink: 0;
+}
+.pc-big__bar .pc__nettete {
+  order: 3;
+}
+@media (min-width: 700px) {
+  /* écran large : tout sur une seule ligne */
+  .pc-big__bar .pc__editbar-tools {
+    order: 0;
+    flex: 0 1 auto;
+  }
 }
