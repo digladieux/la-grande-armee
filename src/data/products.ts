@@ -27,7 +27,7 @@ export interface Product {
 export const teaserProducts: Product[] = [
   {
     slug: 'affiche-perso',
-    price: 'À partir de 5 €',
+    price: '',
     name: 'Affiche personnalisée',
     tag: 'Sur mesure',
     color: 'yellow',
@@ -42,8 +42,7 @@ export const teaserProducts: Product[] = [
   },
   {
     slug: 'affiche-bande',
-    price: 'À partir de 40 €',
-    priceNote: "(Oui, elle n'est pas donnée : c'est une grande affiche, faite entièrement sur mesure !)",
+    price: '',
     name: 'Affiche « La bande »',
     color: 'green',
     image: 'images/boutique/affiche-la-bande-vignette.webp',

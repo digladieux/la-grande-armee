@@ -48,6 +48,29 @@ const copains = (r: Recette) => {
   return noms.length === 1 && r.members.length > 1 ? `${noms[0]} · ${r.members.length} tenues` : noms.join(', ');
 };
 
+/** Prix indicatifs, en petit, selon ce qu'il y a dans le panier (pas de prix affichés dans la boutique). */
+function PrixIndicatifs({ items }: { items: Article[] }) {
+  const formats = new Set(items.filter((i) => !estBande(i)).map((i) => (i as { format: PrintFormat }).format));
+  const bande = items.some(estBande);
+  if (!formats.size && !bande) return null;
+  return (
+    <div class="cmd__prix">
+      <p>Prix indicatifs (ils varient selon le nombre de commandes) :</p>
+      <ul>
+        {formats.has('A5') && <li>Affiche A5 : prix confirmé par {commande.destinataire}</li>}
+        {formats.has('A4') && <li>Affiche A4 : à partir de 6&nbsp;€</li>}
+        {formats.has('A3') && <li>Affiche A3 : prix confirmé par {commande.destinataire}</li>}
+        {bande && (
+          <li>
+            La bande (70 × 35 cm, taille unique) : autour de 40&nbsp;€. Oui, elle n'est pas donnée : c'est une grande affiche, faite
+            entièrement sur mesure !
+          </li>
+        )}
+      </ul>
+    </div>
+  );
+}
+
 const nomArticle = (it: Article) => (estBande(it) ? 'La bande' : titreAffiche(it.recette));
 
 /** Dernier coup d'œil avant de commander : l'affiche en grand, avec quantité et « Retirer ». */
@@ -466,6 +489,7 @@ export default function PagePanier() {
           Pas de paiement en ligne : ta commande est envoyée à {commande.destinataire}, qui regroupe les commandes de la bande et te
           recontacte pour la suite.
         </p>
+        <PrixIndicatifs items={items} />
         <label>
           <span>Ton prénom *</span>
           <input type="text" required maxLength={40} value={prenom} onInput={(e) => setPrenom((e.target as HTMLInputElement).value)} />

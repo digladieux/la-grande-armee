@@ -421,3 +421,17 @@
 .cmd__projet .cmd__projet-actions {
   align-self: end;
 }
+
+/* Prix indicatifs : discrets, sous la note de commande */
+.cmd__prix {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.cmd__prix p {
+  margin: 0;
+}
+.cmd__prix ul {
+  margin: 2px 0 0;
+  padding-left: 1.2em;
+}

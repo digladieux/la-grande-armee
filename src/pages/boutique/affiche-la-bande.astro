@@ -63,13 +63,15 @@ const panier = url('/panier');
     cursor: grab;
     scrollbar-width: thin;
     overscroll-behavior-x: contain;
+    /* pour que l'image remplisse toujours toute la largeur du cadre (pas de bande blanche à droite) */
+    container-type: inline-size;
   }
   .bande__viewport.is-dragging {
     cursor: grabbing;
   }
   .bande__viewport img {
     display: block;
-    height: clamp(340px, 62vh, 760px);
+    height: max(clamp(340px, 62vh, 760px), calc(100cqi * 2163 / 4400 + 1px));
     width: auto;
     max-width: none;
     user-select: none;

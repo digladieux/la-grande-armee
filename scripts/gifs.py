@@ -8,7 +8,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
-LARGEUR, APERCU, TOLERANCE = 708, 320, 14
+# Largeur réduite (420) pour tenir dans la limite de GitHub Pages ; toujours 30 images/s (fluide)
+LARGEUR, APERCU, TOLERANCE = 420, 280, 24
 chars = open("src/data/characters.ts").read()
 for g in json.load(open("src/data/gifs.json")):
     nom = f"{g['perso']}-{g['famille']}"; out_path = out = f"public/images/gifs/{nom}.gif"
