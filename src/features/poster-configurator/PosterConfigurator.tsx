@@ -639,7 +639,7 @@ export default function PosterConfigurator({ roster }: Props) {
                     />
                   </div>
                   )}
-                  {/* Prénom en étiquette par-dessus : toujours lisible, quelle que soit la taille du dessin */}
+                  {/* Prénom en étiquette à côté du dessin (jamais par-dessus) */}
                   <h3 class="pc__name">{current.name}</h3>
                   <div class="pc__showcase-info">
                     <div class="pc__switch">
@@ -718,7 +718,7 @@ export default function PosterConfigurator({ roster }: Props) {
                         aria-label={r.name}
                       >
                         <span class="pc__tile-img">
-                          <img src={look.image} alt="" style={{ transform: look.bust }} draggable={false} />
+                          <img src={look.thumb ?? look.image} alt="" style={{ transform: look.bust }} draggable={false} />
                         </span>
                         {idx >= 0 && <span class="pc__badge">{instances(r.slug).length > 1 ? `×${instances(r.slug).length}` : idx + 1}</span>}
                       </button>

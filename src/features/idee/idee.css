@@ -1,0 +1,123 @@
+/* « Une idée de personnage ? » (boutique, tout en bas) */
+.idee {
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 3vw, 28px);
+  border: var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  background: color-mix(in srgb, var(--purple) 22%, var(--paper));
+  box-shadow: var(--shadow);
+}
+.idee__titre {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.idee__note,
+.idee p {
+  margin: 0;
+}
+.idee__note {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.idee__sous {
+  font-size: 1.3rem;
+}
+.idee label {
+  display: grid;
+  gap: 6px;
+}
+.idee label > span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.idee input[type='text'],
+.idee textarea {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.idee textarea {
+  resize: vertical;
+}
+.idee__ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
+}
+/* Choix en pastilles */
+.idee__sortes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.idee .idee__sortes label {
+  display: inline-flex;
+  padding: 6px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.idee .idee__sortes label.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.idee__sortes input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.idee__sortes label:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.idee__btn,
+.idee__autre {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0.7em 1.4em;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.idee__autre {
+  background: var(--paper);
+  color: var(--ink);
+}
+.idee__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.idee__alerte {
+  font-weight: 700;
+  color: #b3261e;
+}
+@media (max-width: 520px) {
+  .idee__btn {
+    justify-self: stretch;
+  }
+}

@@ -10,6 +10,9 @@
  *      → « Déployer », autoriser l'accès (compte Google), puis copier l'URL qui finit par /exec.
  *   4. Coller cette URL dans src/data/commande.ts (champ sheetUrl).
  *
+ * Mise à jour (idées de personnage) : recoller tout le fichier, puis Déployer → Gérer les déploiements → crayon →
+ *   Version : « Nouvelle version » → Déployer (l'URL /exec ne change pas).
+ *
  * Chaque commande ajoute une ligne par affiche dans l'onglet « Commandes »,
  * et un e-mail récapitulatif est envoyé au propriétaire du Sheet (mettre NOTIFIER à false pour l'éviter).
  */
@@ -25,6 +28,19 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const c = JSON.parse(e.postData.contents);
+    // « Une idée de personnage ? » (boutique, tout en bas) : onglet « Idées » et e-mail à part
+    if (c.type === 'idee') {
+      const idees = ongletIdees_();
+      idees.appendRow([new Date(), c.prenom, c.contact, c.sorte, c.message, 'À regarder']);
+      if (NOTIFIER) {
+        MailApp.sendEmail({
+          to: Session.getEffectiveUser().getEmail(),
+          subject: '💡 Nouvelle idée de personnage — ' + c.prenom + ' (' + c.sorte + ')',
+          body: c.texte + '\n\nToutes les idées : ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
+        });
+      }
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    }
     const sheet = onglet_();
     const maintenant = new Date();
     c.affiches.forEach(function (a, i) {
@@ -76,6 +92,19 @@ function onglet_() {
     sheet.setFrozenRows(1);
     sheet.getRange(1, 1, 1, COLONNES.length).setFontWeight('bold').setBackground('#f8df7e');
     sheet.setColumnWidth(12, 260);
+  }
+  return sheet;
+}
+
+function ongletIdees_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName('Idées');
+  if (!sheet) {
+    sheet = ss.insertSheet('Idées');
+    sheet.appendRow(['Reçue le', 'Prénom', 'Contact', 'Sorte', 'Idée', 'Statut']);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, 6).setFontWeight('bold').setBackground('#d9c8f0');
+    sheet.setColumnWidth(5, 420);
   }
   return sheet;
 }

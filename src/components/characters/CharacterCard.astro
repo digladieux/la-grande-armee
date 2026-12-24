@@ -1,4 +1,5 @@
 ---
+import { vignette } from '@/lib/vignette';
 import type { Character } from '@/data/characters';
 import { families } from '@/data/families';
 import CharacterFigure from './CharacterFigure.astro';
@@ -25,7 +26,7 @@ const familyNames = looks.map((l) => families[l.family].name);
 const choix = looks.map((l) => {
   const plein = l.cutout?.replace('-cutout.png', '-plein.png');
   const tinted = !!plein && existsSync(join(process.cwd(), 'public', plein));
-  return { f: l.family, c: families[l.family].color, bg: families[l.family].bg, src: url(`/${tinted ? plein : l.image}`), tf: cropTransform(l.bust), v: !!l.video };
+  return { f: l.family, c: families[l.family].color, bg: families[l.family].bg, src: url(`/${vignette(tinted ? plein : l.image)}`), tf: cropTransform(l.bust), v: !!l.video };
 });
 const anime = looks.some((l) => l.video);
 ---

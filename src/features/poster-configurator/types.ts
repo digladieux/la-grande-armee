@@ -7,6 +7,8 @@ export interface RosterLook {
   familyBg: string;
   /** URL finale (base GitHub Pages incluse). */
   image: string;
+  /** Vignette légère pour la liste des copains (scripts/vignettes.py). */
+  thumb?: string;
   /** Transform CSS du cadrage tête + buste (voir lib/crop.ts). */
   bust: string;
   animation?: 'walk';

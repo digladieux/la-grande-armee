@@ -1,4 +1,5 @@
 ---
+import { vignette } from '@/lib/vignette';
 import PageShell from '@/layouts/PageShell.astro';
 import PosterConfigurator from '@/features/poster-configurator/PosterConfigurator';
 import ModelesAffiches, { type Modele } from '@/features/poster-configurator/ModelesAffiches';
@@ -26,6 +27,7 @@ const roster: RosterEntry[] = [...characters]
       familyColor: families[l.family].color,
       familyBg: families[l.family].bg,
       image: url(`/${l.image}`),
+      thumb: url(`/${vignette(l.image)}`),
       bust: cropTransform(l.bust),
       animation: l.animation,
       cutout: l.cutout ? url(`/${l.cutout}`) : undefined,

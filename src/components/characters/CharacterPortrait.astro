@@ -1,4 +1,5 @@
 ---
+import { vignette } from '@/lib/vignette';
 /**
  * Vignette « tête + buste » d'un look, recadrée en CSS (voir lib/crop.ts).
  * Si la version détourée pleine existe (<famille>-plein.png, voir scripts/plein.py),
@@ -28,7 +29,7 @@ const tinted = !!plein && existsSync(join(process.cwd(), 'public', plein));
   style={`--c: ${families[look.family].bg}`}
 >
   <img
-    src={url(`/${tinted ? plein : look.image}`)}
+    src={url(`/${vignette(tinted ? plein : look.image)}`)}
     alt={alt}
     style={`transform: ${cropTransform(look.bust)}`}
     loading={eager ? 'eager' : 'lazy'}

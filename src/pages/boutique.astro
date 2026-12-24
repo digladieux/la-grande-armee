@@ -1,6 +1,7 @@
 ---
 import PageShell from '@/layouts/PageShell.astro';
 import ProductCatalog from '@/components/shop/ProductCatalog.astro';
+import IdeePerso from '@/features/idee/IdeePerso';
 import { teaserProducts } from '@/data/products';
 ---
 
@@ -10,4 +11,17 @@ import { teaserProducts } from '@/data/products';
   accent="blue"
 >
   <ProductCatalog products={teaserProducts} />
+
+  <!-- « Une idée de personnage ? » : tout en bas, après le jeu des 7 familles -->
+  <section class="boutique__idee" id="idee">
+    <IdeePerso client:visible />
+  </section>
 </PageShell>
+
+<style>
+  .boutique__idee {
+    max-width: 820px;
+    margin: clamp(48px, 7vw, 80px) auto 0;
+    scroll-margin-top: 90px;
+  }
+</style>

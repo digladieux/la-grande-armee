@@ -60,7 +60,7 @@ export const teaserProducts: Product[] = [
     image: 'images/boutique/gifs-vignette.gif',
     homeImage: 'images/boutique/gifs-vignette-accueil.gif',
     homeMosaic: ['turquet-joystick', 'dim-beauf', 'fred-france58', 'guigui-botefragile', 'lenoir-ludick', 'dauby-troubadour'].map(
-      (g) => `images/gifs/apercu/${g}.webp`,
+      (g) => `images/gifs/mini/${g}.webp`,
     ),
     fit: 'contain',
     href: '/boutique/gifs',

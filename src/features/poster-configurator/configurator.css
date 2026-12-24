@@ -395,15 +395,26 @@
   50% { transform: translateY(-3%) rotate(-1deg); }
 }
 .pc__showcase-info {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
   position: relative;
   display: grid;
   gap: 12px;
   justify-items: start;
 }
+/* Prénom à côté du dessin (jamais par-dessus) : colonne de droite, au-dessus de la tenue */
+.pc__showcase > .pc__hero {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
 .pc__name {
-  position: absolute;
-  top: 10px;
-  left: 10px;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  justify-self: start;
+  margin: 0;
+  position: relative;
   z-index: 3;
   padding: 2px 12px 4px;
   border: var(--border);
@@ -905,7 +916,18 @@
     justify-items: center;
     text-align: center;
   }
+  .pc__name {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .pc__showcase > .pc__hero {
+    grid-column: 1;
+    grid-row: 2;
+  }
   .pc__showcase-info {
+    grid-column: 1;
+    grid-row: 3;
     justify-items: center;
     /* La figurine reste entièrement au-dessus de l'étiquette « Tenue » */
     margin-top: 10px;

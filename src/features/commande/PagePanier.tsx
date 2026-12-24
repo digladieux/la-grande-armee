@@ -55,11 +55,11 @@ function PrixIndicatifs({ items }: { items: Article[] }) {
   if (!formats.size && !bande) return null;
   return (
     <div class="cmd__prix">
-      <p>Prix indicatifs (ils varient selon le nombre de commandes) :</p>
+      <p>Prix indicatifs (ils varient selon le nombre de commandes ; le prix exact est confirmé par {commande.destinataire}) :</p>
       <ul>
-        {formats.has('A5') && <li>Affiche A5 : prix confirmé par {commande.destinataire}</li>}
-        {formats.has('A4') && <li>Affiche A4 : à partir de 6&nbsp;€</li>}
-        {formats.has('A3') && <li>Affiche A3 : prix confirmé par {commande.destinataire}</li>}
+        {formats.has('A5') && <li>Affiche A5 : à partir de 5&nbsp;€</li>}
+        {formats.has('A4') && <li>Affiche A4 : à partir de 7&nbsp;€</li>}
+        {formats.has('A3') && <li>Affiche A3 : à partir de 15&nbsp;€</li>}
         {bande && (
           <li>
             La bande (70 × 35 cm, taille unique) : autour de 40&nbsp;€. Oui, elle n'est pas donnée : c'est une grande affiche, faite
